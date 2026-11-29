@@ -26,4 +26,5 @@ jobs:
         working-directory: test
         run: |
           xvfb-run -a python3 t22_popup_a11y.py
+          xvfb-run -a python3 t24_welcome.py
           AXE_JS=$GITHUB_WORKSPACE/node_modules/axe-core/axe.min.js xvfb-run -a python3 t23_axe_self.py

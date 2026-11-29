@@ -552,3 +552,6 @@ ui_clear=Effacer la recherche
 ui_simple=Mode simple
 ui_full=Tous les réglages
 ui_simple_hint=Mode simple : contraste et taille seulement. Appuyez sur « Tous les réglages » pour le reste.
+ui_welcome_title=Bienvenue. Choisissez un profil de départ
+ui_welcome_hint=Vous pourrez tout modifier plus tard dans l’onglet Profils. Rien ne quitte votre navigateur.
+ui_welcome_skip=Pas maintenant

@@ -257,8 +257,17 @@
     b.addEventListener('click', () => { const on = !document.body.classList.contains('simple'); try { localStorage.setItem('clr_simple', on ? '1' : '0'); } catch (e) { } apply(on); });
     apply(get());
   }
+  /* prima rulare: alegere de profil de pornire (doar pentru instalări noi, fără setări salvate); se afișează o singură dată */
+  function bindWelcome(st) {
+    const box = $('#welcome'); if (!box) return;
+    const fresh = st.welcomeDone !== true && !(st.settings && Object.keys(st.settings).length);
+    if (!fresh) return;
+    box.hidden = false;
+    const done = () => { box.hidden = true; api.storage.local.set({ welcomeDone: true }).catch(() => { }); };
+    $$('button', box).forEach((b) => b.addEventListener('click', done));
+  }
   async function init() {
-    const st = await api.storage.local.get(['settings', 'sites']);
+    const st = await api.storage.local.get(['settings', 'sites', 'welcomeDone']);
     G = st.settings && typeof st.settings === 'object' ? st.settings : {}; SITES = CLR.sanitizeSites(st.sites);
     try { if (api.storage.managed) api.storage.managed.get(null).then((m) => { MANAGED = m; recompute(); render(); }, () => { }); } catch (e) { }
     recompute();
@@ -274,6 +283,7 @@
     fillVoices();
     bind();
     bindMode();
+    bindWelcome(st);
     bindTools();
     bindModules(); bindModules2(); bindModules3();
     render();

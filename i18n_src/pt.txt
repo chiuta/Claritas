@@ -552,3 +552,6 @@ ui_clear=Limpar a pesquisa
 ui_simple=Modo simples
 ui_full=Todas as definições
 ui_simple_hint=Modo simples: apenas contraste e tamanho. Prima «Todas as definições» para o resto.
+ui_welcome_title=Bem-vindo. Escolha um perfil inicial
+ui_welcome_hint=Pode alterar tudo mais tarde no separador Perfis. Nada sai do seu navegador.
+ui_welcome_skip=Agora não

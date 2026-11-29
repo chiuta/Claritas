@@ -551,5 +551,8 @@
 "sev_tip": "",
 "ui_simple": "Modalità semplice",
 "ui_full": "Tutte le impostazioni",
-"ui_simple_hint": "Modalità semplice: solo contrasto e dimensione. Premi «Tutte le impostazioni» per il resto."
+"ui_simple_hint": "Modalità semplice: solo contrasto e dimensione. Premi «Tutte le impostazioni» per il resto.",
+"ui_welcome_title": "Benvenuto. Scegli un profilo iniziale",
+"ui_welcome_hint": "Potrai cambiare tutto più tardi nella scheda Profili. Nulla lascia il tuo browser.",
+"ui_welcome_skip": "Non ora"
 }

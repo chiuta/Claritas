@@ -13,6 +13,17 @@
   <button type="button" id="modeBtn" class="modebtn" aria-pressed="false"></button>
 </header>
 <p id="simpleHint" class="hint" hidden></p>
+<section id="welcome" class="welcome" aria-labelledby="welcomeT" hidden>
+  <h2 id="welcomeT" data-i18n="ui_welcome_title"></h2>
+  <p class="hint" data-i18n="ui_welcome_hint"></p>
+  <div class="profiles">
+    <button type="button" data-profile="dyslexia" data-i18n="p_dyslexia"></button>
+    <button type="button" data-profile="lowvision" data-i18n="p_lowvision"></button>
+    <button type="button" data-profile="colorblind" data-i18n="p_colorblind"></button>
+    <button type="button" data-profile="adhd" data-i18n="p_adhd"></button>
+    <button type="button" id="welcomeSkip" data-i18n="ui_welcome_skip"></button>
+  </div>
+</section>
 
 <div class="quick" role="group" id="quick" data-i18n-aria="ui_quick">
   <button type="button" id="qTheme"><span aria-hidden="true">◐</span> <span data-i18n="ui_theme_next"></span></button>

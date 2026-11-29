@@ -551,5 +551,8 @@
 "sev_tip": "",
 "ui_simple": "Einfacher Modus",
 "ui_full": "Alle Einstellungen",
-"ui_simple_hint": "Einfacher Modus: nur Kontrast und Größe. „Alle Einstellungen“ zeigt den Rest."
+"ui_simple_hint": "Einfacher Modus: nur Kontrast und Größe. „Alle Einstellungen“ zeigt den Rest.",
+"ui_welcome_title": "Willkommen. Wähle ein Startprofil",
+"ui_welcome_hint": "Du kannst später alles im Tab „Profile“ ändern. Nichts verlässt deinen Browser.",
+"ui_welcome_skip": "Jetzt nicht"
 }

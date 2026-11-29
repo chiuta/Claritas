@@ -64,3 +64,6 @@ header{position:relative}
 body.simple .sticky,body.simple main>section:not(#p-contrast),body.simple #quick~.search{display:none!important}
 body.simple #p-contrast{display:block!important}
 input[type=checkbox],input[type=radio]{width:24px;height:24px;min-width:24px;min-height:24px}
+
+.welcome{border:2px solid var(--acc);border-radius:8px;padding:8px 10px;margin:0 0 10px}
+.welcome h2{font-size:16px;margin:0 0 2px}

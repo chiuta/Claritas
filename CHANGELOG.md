@@ -7,6 +7,8 @@
 - **Hardening:** the dictionary link for selected text validates the language code before building the URL; README dates made consistent in all 8 languages.
 
 ## Unreleased
+- **First run:** on a new install (no saved settings) the popup shows a one-time “Welcome” panel with four starting profiles (dyslexia, low vision, colour blindness, ADHD / focus) and a “Not now” button that changes nothing. It reuses the existing profile presets; shown once (`welcomeDone`), never for existing users. 3 new interface strings in 8 languages (translations machine-assisted, as elsewhere). New test `t24_welcome.py` (added to `a11y-self.yml`); t20, t22 and axe-core self-audit (t23) still pass.
+- **Already present, not duplicated:** the 13 profiles in the Profiles tab, the exportable HTML/CSV/JSON audit report (`report.js`) and the store-listing draft (`STORE_LISTING.md`).
 - **Site:** the landing page (`site/index.html`) runs in older browsers (Chrome/Edge 55+, Firefox 52+, Safari 10.1+/iOS 10.3+): fff-kit 1.8.0 compatibility layer and ES2017 syntax. This concerns the web page only, not the extension builds. Checked with an ES2017 parser and in a simulated old engine, not on real old devices.
 
 ## 1.10.1 — 18 Nov 2026
