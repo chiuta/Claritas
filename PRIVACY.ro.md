@@ -1,6 +1,6 @@
 # Claritas — Politica de confidențialitate
 
-**Versiunea 1.10.2 · Ultima actualizare: 18 nov. 2026** · [English](PRIVACY.md) · Română · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
+**Versiunea 1.10.2 · Ultima actualizare: 18 nov. 2026** · [English](PRIVACY.md) · **Română** · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md) · [Українська](PRIVACY.uk.md) · [Romani čhib](PRIVACY.rmy.md) · [Türkçe](PRIVACY.tr.md) · [Qırımtatarca](PRIVACY.crh.md) · [Русский](PRIVACY.ru.md) · [Српски](PRIVACY.sr.md) · [Slovenčina](PRIVACY.sk.md) · [Български](PRIVACY.bg.md) · [Hrvatski](PRIVACY.hr.md) · [Ελληνικά](PRIVACY.el.md) · [ייִדיש](PRIVACY.yi.md) · [Čeština](PRIVACY.cs.md) · [Polski](PRIVACY.pl.md) · [Հայերեն](PRIVACY.hy.md) · [Русиньскый язык](PRIVACY.rue.md) · [Shqip](PRIVACY.sq.md) · [Македонски](PRIVACY.mk.md) · [Esperanto](PRIVACY.eo.md) · [Latina](PRIVACY.la.md)
 
 > Traducere asistată automat, încă nerevizuită de un vorbitor nativ. Dacă formulările diferă, prevalează textul în engleză (PRIVACY.md).
 

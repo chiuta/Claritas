@@ -1,6 +1,6 @@
 # Claritas — Adatvédelmi irányelvek
 
-**1.10.2 verzió · Utolsó frissítés: 2026. nov. 18.** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · Magyar
+**1.10.2 verzió · Utolsó frissítés: 2026. nov. 18.** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · **Magyar** · [Українська](PRIVACY.uk.md) · [Romani čhib](PRIVACY.rmy.md) · [Türkçe](PRIVACY.tr.md) · [Qırımtatarca](PRIVACY.crh.md) · [Русский](PRIVACY.ru.md) · [Српски](PRIVACY.sr.md) · [Slovenčina](PRIVACY.sk.md) · [Български](PRIVACY.bg.md) · [Hrvatski](PRIVACY.hr.md) · [Ελληνικά](PRIVACY.el.md) · [ייִדיש](PRIVACY.yi.md) · [Čeština](PRIVACY.cs.md) · [Polski](PRIVACY.pl.md) · [Հայերեն](PRIVACY.hy.md) · [Русиньскый язык](PRIVACY.rue.md) · [Shqip](PRIVACY.sq.md) · [Македонски](PRIVACY.mk.md) · [Esperanto](PRIVACY.eo.md) · [Latina](PRIVACY.la.md)
 
 > Gépi segítséggel készült fordítás, anyanyelvi lektorálás még nem történt. Eltérés esetén az angol szöveg (PRIVACY.md) az irányadó.
 
