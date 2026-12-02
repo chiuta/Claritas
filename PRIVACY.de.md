@@ -4,7 +4,7 @@
 
 > Maschinell unterstützte Übersetzung, noch nicht von Muttersprachlern geprüft. Bei Abweichungen gilt der englische Text (PRIVACY.md).
 
-Claritas ist eine kostenlose Open-Source-Erweiterung (MIT) für Barrierefreiheit. Sie hat **keine Telemetrie, keine Analysen, keine Konten und keine eigenen Server**. Dieses Dokument beschreibt genau, was gespeichert wird und in welchen wenigen Fällen Ihr Browser (nicht Claritas) mit Dritten kommuniziert.
+Claritas ist eine kostenlose Open-Source-Erweiterung (Apache-2.0) für Barrierefreiheit. Sie hat **keine Telemetrie, keine Analysen, keine Konten und keine eigenen Server**. Dieses Dokument beschreibt genau, was gespeichert wird und in welchen wenigen Fällen Ihr Browser (nicht Claritas) mit Dritten kommuniziert.
 
 ## Was Claritas speichert
 Alles liegt im Erweiterungsspeicher Ihres Browsers (`storage.local`):

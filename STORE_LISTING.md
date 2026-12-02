@@ -13,7 +13,7 @@ Claritas measures the real contrast of the text on the pages you visit and fixes
 
 Optional modules (all off by default): quick keyboard navigation, voice control, summary and glossary, image-description suggestions, live captions, contrast inspector, tab-order map with accessible names, reading list with notes, your own CSS per site, spoken MathML, and an optional on-device AI.
 
-Privacy: no telemetry, no accounts, no servers. Everything runs in your browser. The code is open (MIT): https://github.com/chiuta/Claritas
+Privacy: no telemetry, no accounts, no servers. Everything runs in your browser. The code is open (Apache-2.0): https://github.com/chiuta/Claritas
 
 Limits we state openly: automatic rules cover only part of WCAG and do not replace manual evaluation; backgrounds that are images cannot be measured; speech recognition in Chrome uses the browser's service.
 

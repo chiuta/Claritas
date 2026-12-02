@@ -4,7 +4,7 @@
 
 > Traducción asistida por máquina, aún no revisada por un hablante nativo. Si hay diferencias, prevalece el texto en inglés (PRIVACY.md).
 
-Claritas es una extensión de accesibilidad gratuita y de código abierto (MIT). **No tiene telemetría, analíticas, cuentas ni servidores propios.** Este documento indica exactamente qué almacena y los pocos casos en que tu navegador (no Claritas) se comunica con un tercero.
+Claritas es una extensión de accesibilidad gratuita y de código abierto (Apache-2.0). **No tiene telemetría, analíticas, cuentas ni servidores propios.** Este documento indica exactamente qué almacena y los pocos casos en que tu navegador (no Claritas) se comunica con un tercero.
 
 ## Qué almacena Claritas
 Todo se guarda en el almacenamiento de extensiones de tu navegador (`storage.local`):

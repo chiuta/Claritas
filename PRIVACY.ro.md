@@ -4,7 +4,7 @@
 
 > Traducere asistată automat, încă nerevizuită de un vorbitor nativ. Dacă formulările diferă, prevalează textul în engleză (PRIVACY.md).
 
-Claritas este o extensie gratuită, open-source (MIT), de accesibilitate. **Nu are telemetrie, analitice, conturi sau servere proprii.** Documentul spune exact ce păstrează și puținele cazuri în care browserul (nu Claritas) comunică cu un terț.
+Claritas este o extensie gratuită, open-source (Apache-2.0), de accesibilitate. **Nu are telemetrie, analitice, conturi sau servere proprii.** Documentul spune exact ce păstrează și puținele cazuri în care browserul (nu Claritas) comunică cu un terț.
 
 ## Ce păstrează Claritas
 Totul stă în spațiul de stocare al extensiei din browser (`storage.local`):

@@ -4,7 +4,7 @@
 
 > Traduction assistée par machine, pas encore relue par un locuteur natif. En cas de différence, le texte anglais (PRIVACY.md) prévaut.
 
-Claritas est une extension d'accessibilité gratuite et open source (MIT). Elle n'a **ni télémétrie, ni analyse d'audience, ni comptes, ni serveurs propres**. Ce document indique exactement ce qu'elle stocke et les rares cas où votre navigateur (et non Claritas) communique avec un tiers.
+Claritas est une extension d'accessibilité gratuite et open source (Apache-2.0). Elle n'a **ni télémétrie, ni analyse d'audience, ni comptes, ni serveurs propres**. Ce document indique exactement ce qu'elle stocke et les rares cas où votre navigateur (et non Claritas) communique avec un tiers.
 
 ## Ce que Claritas stocke
 Tout est conservé dans le stockage d'extension de votre navigateur (`storage.local`) :

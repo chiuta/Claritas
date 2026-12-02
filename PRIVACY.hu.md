@@ -4,7 +4,7 @@
 
 > Gépi segítséggel készült fordítás, anyanyelvi lektorálás még nem történt. Eltérés esetén az angol szöveg (PRIVACY.md) az irányadó.
 
-A Claritas ingyenes, nyílt forráskódú (MIT) akadálymentesítési bővítmény. **Nincs benne telemetria, elemzés, fiók, és saját szervere sincs.** Ez a dokumentum pontosan leírja, mit tárol, és a ritka eseteket, amikor a böngésző (nem a Claritas) harmadik féllel kommunikál.
+A Claritas ingyenes, nyílt forráskódú (Apache-2.0) akadálymentesítési bővítmény. **Nincs benne telemetria, elemzés, fiók, és saját szervere sincs.** Ez a dokumentum pontosan leírja, mit tárol, és a ritka eseteket, amikor a böngésző (nem a Claritas) harmadik féllel kommunikál.
 
 ## Mit tárol a Claritas
 Minden a böngésző bővítménytárolójában (`storage.local`) van:

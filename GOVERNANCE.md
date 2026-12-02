@@ -3,7 +3,7 @@
 Claritas is currently maintained by one person (Alexandru-Ionuț Chiuță, “Alexio”). This file exists so the project does not depend on that one person.
 
 ## Principles
-- **Free and trade-free:** MIT licence, no telemetry, no accounts, no paid tier. Donations only through Buy Me a Coffee.
+- **Free and trade-free:** Apache-2.0 licence, no telemetry, no accounts, no paid tier. Donations only through Buy Me a Coffee.
 - **Honest status:** the README lists what is verified and what is not; claims move to “verified” only after a test or a report supports them.
 - **Not a compliance tool:** Claritas improves reading for the user. It does not make a website conform to WCAG.
 

@@ -4,7 +4,7 @@
 
 > Traduzione assistita da macchina, non ancora rivista da un madrelingua. In caso di differenze prevale il testo inglese (PRIVACY.md).
 
-Claritas è un'estensione di accessibilità gratuita e open source (MIT). **Non ha telemetria, analisi, account né server propri.** Questo documento indica esattamente cosa memorizza e i pochi casi in cui il browser (non Claritas) comunica con terze parti.
+Claritas è un'estensione di accessibilità gratuita e open source (Apache-2.0). **Non ha telemetria, analisi, account né server propri.** Questo documento indica esattamente cosa memorizza e i pochi casi in cui il browser (non Claritas) comunica con terze parti.
 
 ## Cosa memorizza Claritas
 Tutto è conservato nell'archivio delle estensioni del browser (`storage.local`):
