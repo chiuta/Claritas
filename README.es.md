@@ -63,7 +63,7 @@ Medido en páginas reales (CI, Chrome for Testing, 20 páginas públicas que se 
 
 ## Licencia
 
-MIT — copyright Alexandru-Ionuț Chiuță (Alexio).
+Apache-2.0 — copyright Alexandru-Ionuț Chiuță (Alexio).
 
 ## Apoyo
 

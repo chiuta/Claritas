@@ -62,7 +62,7 @@ Measured on real pages (CI, Chrome for Testing, 20 public pages that load the sa
 
 ## License
 
-MIT — copyright Alexandru-Ionuț Chiuță (Alexio).
+Apache-2.0 — copyright Alexandru-Ionuț Chiuță (Alexio).
 
 ## Support
 

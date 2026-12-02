@@ -63,7 +63,7 @@ Măsurat pe pagini reale (CI, Chrome for Testing, 20 de pagini publice care se �
 
 ## Licență
 
-MIT — drepturi de autor Alexandru-Ionuț Chiuță (Alexio).
+Apache-2.0 — drepturi de autor Alexandru-Ionuț Chiuță (Alexio).
 
 ## Susținere
 

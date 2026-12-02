@@ -63,7 +63,7 @@ Valódi oldalakon mérve (CI, Chrome for Testing, 20 nyilvános oldal, amely a b
 
 ## Licenc
 
-MIT — szerzői jog: Alexandru-Ionuț Chiuță (Alexio).
+Apache-2.0 — szerzői jog: Alexandru-Ionuț Chiuță (Alexio).
 
 ## Támogatás
 
