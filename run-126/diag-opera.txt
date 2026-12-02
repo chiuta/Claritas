@@ -1,0 +1,37 @@
+exe=/usr/bin/opera
+/usr/bin/opera: symbolic link to ../lib/x86_64-linux-gnu/opera-stable/opera
+{
+   "Browser": "Chrome/158.0.8127.37",
+   "Chromium-Version": "Chrome/158.0.8127.37",
+   "File-Path-Style": "posix",
+   "Protocol-Version": "1.3",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0",
+   "V8-Version": "15.8.62.31",
+   "WebKit-Version": "537.36 (@b8c2be851f62f6a394ec57955d7f31335d7cb6d4)",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:9444/devtools/browser/2800d368-4c7d-471a-8ff9-78a77d9fd20c"
+}
+
+runner      3132  0.0  0.0  17404  7408 ?        S    15:12   0:00 tee test/results/diag-opera.txt
+runner      3152  0.0  0.0  17536  7452 ?        S    15:12   0:00 timeout 25 /usr/bin/opera --user-data-dir=/tmp/diag-prof --remote-debugging-port=9444 --no-first-run --no-sandbox --disable-gpu about
+runner      3154 15.0  1.6 55637132 276028 ?     Sl   15:12   0:01 /usr/bin/opera --user-data-dir=/tmp/diag-prof --remote-debugging-port=9444 --no-first-run --no-sandbox --disable-gpu about:blank
+runner      3156  0.0  0.0 54581572 4976 ?       Sl   15:12   0:00 /usr/lib/x86_64-linux-gnu/opera-stable/opera_crashreporter --monitor-self-annotation=ptype=crashpad-handler --database=/tmp/diag-prof
+runner      3161  0.1  0.5 54897124 92896 ?      S    15:12   0:00 /usr/lib/x86_64-linux-gnu/opera-stable/opera --type=zygote --no-zygote-sandbox --no-sandbox --crashpad-handler-pid=3156 --user-data-d
+--- log
+[3154:3170:1202/151215.848922:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3154:3170:1202/151216.386698:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3154:3176:1202/151216.387440:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3154:3176:1202/151216.387489:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3154:3176:1202/151216.387502:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3154:3170:1202/151216.390199:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3154:3170:1202/151216.418408:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3154:3167:1202/151216.463748:ERROR:opera/opera_components/partner_bookmarks/partner_bookmarks_utils.cc:267] Unable to read partner speeddials file.
+
+DevTools listening on ws://127.0.0.1:9444/devtools/browser/2800d368-4c7d-471a-8ff9-78a77d9fd20c
+[3154:3154:1202/151216.477918:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3154:3154:1202/151216.478545:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[3154:3154:1202/151216.478567:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3154:3170:1202/151216.479635:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3154:3154:1202/151216.481163:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3154:3154:1202/151216.519190:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3187:3187:1202/151230.816121:ERROR:ui/gfx/x/connection.cc:64] X connection error received.
+[3187:3198:1202/151230.816404:ERROR:ui/gfx/x/connection.cc:64] X connection error received.
