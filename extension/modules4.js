@@ -496,7 +496,10 @@
       cand.forEach((c) => c.e.setAttribute('data-clr-px', '1'));
       syncCss(true);
       if (host) host.style.visibility = 'hidden';
-      await raf2(); await new Promise((r) => setTimeout(r, 150));
+      await raf2();
+      /* imaginile încă nedecodate ar apărea goale în captură */
+      try { await Promise.race([Promise.all(Array.from(doc.images).filter((im) => !im.complete || !im.naturalWidth ? false : true).slice(0, 40).map((im) => im.decode ? im.decode().catch(() => 0) : 0)), new Promise((r) => setTimeout(r, 700))]); } catch (e) { }
+      await new Promise((r) => setTimeout(r, 150));
       try { res = await api.runtime.sendMessage({ type: 'cap-visible' }); } catch (e) { res = { err: String(e) }; }
     } finally {
       cand.forEach((c) => c.e.removeAttribute('data-clr-px'));
