@@ -27,6 +27,8 @@ async def main():
         page = [pg for pg in ctx.pages if not pg.is_closed()][0]; errs = []
         page.on('pageerror', lambda e: errs.append(str(e)))
         await page.goto(f'chrome-extension://{eid}/popup.html'); await page.wait_for_timeout(1500)
+        try: await page.wait_for_function('(()=>{const f=%s;return f().length===0})()' % NAMES.replace('"""','').strip().rstrip(';'), timeout=20000)
+        except Exception: pass  # dacă nu se liniștește, verificarea de mai jos raportează
         ok(await page.evaluate("!!document.getElementById('modeBtn')"), 'butonul de mod există')
         ok(await page.evaluate("document.getElementById('modeBtn').getAttribute('aria-pressed')") == 'false', 'implicit: modul complet (aria-pressed=false)')
         ok(await page.evaluate("document.querySelector('.tabs').offsetParent!==null"), 'mod complet: filele sunt vizibile')
