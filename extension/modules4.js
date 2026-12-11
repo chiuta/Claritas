@@ -355,7 +355,7 @@
     if (!e || e.nodeType !== 1 || ours(e)) return null;
     const tag = e.localName;
     if (tag === 'img' || tag === 'area') return (e.getAttribute('alt') || '').trim();
-    if (/^(input|textarea|select)$/.test(tag)) { let n = ''; try { n = CLR.m3 && CLR.m3.accName ? CLR.m3.accName(e, doc) : ''; } catch (x2) { } const v = e.type === 'password' ? '' : (tag === 'select' ? (e.selectedOptions[0] ? e.selectedOptions[0].textContent : '') : e.value || ''); return (n + (n && v ? ': ' : '') + v).trim(); }
+    if (/^(input|textarea|select)$/.test(tag)) { let n = ''; try { n = CLR.m3 && CLR.m3.accName ? CLR.m3.accName(e, doc) : ''; } catch (x2) { } const v = (e.type === 'password' || /(^|\s)(cc-|one-time-code|current-password|new-password)/i.test(e.getAttribute('autocomplete') || '')) ? '' : (tag === 'select' ? (e.selectedOptions[0] ? e.selectedOptions[0].textContent : '') : e.value || ''); return (n + (n && v ? ': ' : '') + v).trim(); }
     const b = e.closest('p,li,h1,h2,h3,h4,h5,h6,td,th,dd,dt,blockquote,figcaption,label,a,button,summary,caption,[role=button],[role=link]') || e;
     let t = txt(b);
     if (t.length > 320) { if (x == null) t = t.slice(0, 320) + '…'; else { const s = sentenceAt(x, y); t = s.length >= 12 ? s.slice(0, 420) : ''; } }
