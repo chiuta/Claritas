@@ -21,7 +21,7 @@ for name, mf in (("chromium", "chrome.json"), ("firefox", "firefox.json"), ("saf
     # Versiunea livrată are shadow DOM „closed” (o pagină nu poate citi panourile). Doar pentru teste automate
     # (care evaluează în lumea paginii) se poate cere CLARITAS_TEST_SHADOW=open.
     if os.environ.get("CLARITAS_TEST_SHADOW") == "open":
-        for f in ("modules2.js", "modules3.js"):
+        for f in ("modules2.js", "modules3.js", "modules4.js"):
             t = (out / f).read_text(encoding="utf-8")
             (out / f).write_text(t.replace("'closed' /*@SH*/", "'open'"), encoding="utf-8")
     shutil.copy(root / "manifests" / mf, out / "manifest.json")

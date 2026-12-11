@@ -23,7 +23,9 @@ var CLR = (function () {
     localVoices: true, autoLang: true, aiLocal: false,
     modPos: false, modAuditPlus: false, modDict: false, syncProfiles: false,
     modKeys: false, modVoice: false, modSimplify: false, modImgAlt: false, modCaps: false,
-    modInspect: false, modOrder: false, modReadList: false, modSiteCss: false, modMath: false, modAI: false
+    modInspect: false, modOrder: false, modReadList: false, modSiteCss: false, modMath: false, modAI: false,
+    /* v1.11 */
+    strip: false, pageScore: false, scoreAuto: false, typeProfile: false, learn: false, sound: false, pixelContrast: false
   };
   const TINTS = { blue: '#4aa3ff', yellow: '#ffe14a', green: '#5fe08a', pink: '#ff8ccf', peach: '#ffb27a', gray: '#808080' };
   const TINT_ORDER = ['none', 'blue', 'yellow', 'green', 'pink', 'peach', 'gray'];
@@ -214,7 +216,7 @@ var CLR = (function () {
     scanMs: [600, 4000], cueSize: [50, 300], playRate: [0.5, 3]
   };
   const BOOLS = ['enabled', 'autoFix', 'outline', 'gray', 'alignLeft', 'guide', 'mask', 'magnifier', 'focus', 'links', 'cursor', 'noMotion', 'hideImages', 'bigTargets', 'noTransform', 'muteMedia', 'pointerRing', 'hoverSpeech', 'dwell', 'onlyListed', 'selBar',
-    'osPrefs', 'calm', 'unstick', 'reflow', 'noFlash', 'focusGuard', 'liveAudit', 'hints', 'scan', 'unblockPaste', 'fab', 'linkInfo', 'altReveal', 'capStyle', 'localVoices', 'autoLang', 'aiLocal', 'modPos', 'modAuditPlus', 'modDict', 'syncProfiles', 'modKeys', 'modVoice', 'modSimplify', 'modImgAlt', 'modCaps', 'modInspect', 'modOrder', 'modReadList', 'modSiteCss', 'modMath', 'modAI'];
+    'osPrefs', 'calm', 'unstick', 'reflow', 'noFlash', 'focusGuard', 'liveAudit', 'hints', 'scan', 'unblockPaste', 'fab', 'linkInfo', 'altReveal', 'capStyle', 'localVoices', 'autoLang', 'aiLocal', 'strip', 'pageScore', 'scoreAuto', 'typeProfile', 'learn', 'sound', 'pixelContrast', 'modPos', 'modAuditPlus', 'modDict', 'syncProfiles', 'modKeys', 'modVoice', 'modSimplify', 'modImgAlt', 'modCaps', 'modInspect', 'modOrder', 'modReadList', 'modSiteCss', 'modMath', 'modAI'];
   /* Validează/limitează orice setări venite din storage, import sau popup: nimic nevalidat nu ajunge în CSS. */
   function sanitize(raw) {
     const o = isObj(raw) ? raw : {};
@@ -684,6 +686,86 @@ var CLR = (function () {
       m3_rl_added: "Pagină adăugată în listă.",
       m3_rl_full: "Lista a atins limita de {n} pagini: cea mai veche a fost eliminată. Exportă lista ca să păstrezi tot.",
       ui_search: "Caută în setări",
+      m_modules4: "Unelte noi (v1.11)",
+      strip: "Bandă de citire: textul de sub cursor sau din focus, afișat mare într-o fâșie fixă",
+      pageScore: "Semaforul paginii: notă de efort (0–100) pe pictograma extensiei",
+      scoreAuto: "Pornește singur modul calm pe paginile cu nota roșie (65 sau mai mult)",
+      typeProfile: "Ajutoare după tipul paginii (formular, articol, tabel, video)",
+      learn: "Propuneri pornite din gesturi repetate (mărire, recitire); o singură dată fiecare",
+      sound: "Peisaj sonor: semnale scurte pentru titluri, câmpuri și zone la derulare",
+      pixelContrast: "Contrast din pixelii afișați, pentru text peste imagini sau video (captură locală a zonei vizibile; textul poate pâlpâi o clipă)",
+      m4b_qr: "Continuă pe alt dispozitiv (QR)",
+      m4b_fixcss: "Exportă corecțiile ca CSS",
+      m4b_letter: "Sesizare către site",
+      m4b_score: "Nota paginii",
+      m4b_pixel: "Verifică textul de pe imagini",
+      m4b_sound: "Rezumat vorbit al paginii",
+      m4_qr_alt: "Cod QR cu adresa paginii și poziția de citire",
+      m4_qr_pos: "Pagina se va deschide la: „{t}…”",
+      m4_qr_nopos: "Fără poziție de citire: codul conține doar adresa paginii.",
+      m4_qr_ok: "Scanează codul cu telefonul. Nimic nu este trimis nicăieri: codul conține doar adresa.",
+      m4_qr_na: "Nu pot face un cod QR pentru această pagină.",
+      m4_css_none: "Nicio corecție de contrast pe această pagină.",
+      m4_css_done: "Fișier CSS salvat: {n} reguli. Verifică selectorii înainte de folosire.",
+      m4_px_start: "Verific textul de pe imagini…",
+      m4_px_none: "Niciun text peste imagini sau video în zona vizibilă.",
+      m4_px_err: "Captura zonei vizibile nu a reușit.",
+      m4_px_done: "Texte verificate: {c}; corectate: {f}.",
+      m4_let_title: "Sesizare către proprietarul site-ului",
+      m4_let_note: "Text pregătit local din ce a găsit Claritas pe această pagină. Citește-l și schimbă-l înainte de a-l trimite; extensia nu trimite nimic.",
+      m4_let_stmt: "Declarație de accesibilitate găsită:",
+      m4_let_nostmt: "Nu am găsit pe pagină o legătură către o declarație de accesibilitate.",
+      m4_let_contact: "Adresă de contact găsită pe pagină: {a}",
+      m4_let_nocontact: "Nu am găsit o adresă de e-mail pe pagină; caut-o în pagina de contact.",
+      m4_let_save: "Salvează ca text",
+      m4_let_mail: "Deschide în programul de e-mail",
+      m4_let_cap: "Poți atașa o captură cu datele personale acoperite (Alt+Shift+P) și fișierul CSS cu corecțiile.",
+      m4_let_subj: "Problemă de accesibilitate pe {host}",
+      m4_let_hello: "Bună ziua,",
+      m4_let_intro: "Vă scriu ca utilizator al paginii {url} („{title}”). La data de {date} am avut dificultăți la citirea ei și le semnalez mai jos, în speranța că pot fi corectate.",
+      m4_let_contrast: "Contrast insuficient al textului: {n} elemente sub raportul de {t}:1 din WCAG 2.2 (criteriul 1.4.3). Exemple (selector: culoarea actuală → o culoare care respectă raportul):",
+      m4_let_other: "Alte probleme găsite de o verificare automată (regulă: număr de cazuri):",
+      m4_let_none: "Verificarea automată nu a găsit probleme pe această pagină; dificultatea mea este descrisă mai jos.",
+      m4_let_patch: "Pot trimite la cerere un fișier CSS cu culorile care au rezolvat problema pentru mine; îl puteți folosi ca punct de plecare.",
+      m4_let_limits: "Aceste constatări vin dintr-o verificare automată făcută în browserul meu cu extensia Claritas. Nu sunt un audit complet și nu reprezintă o evaluare juridică.",
+      m4_let_thanks: "Vă mulțumesc.",
+      m4_score_title: "Nota paginii",
+      m4_score_green: "Pagină ușor de citit.",
+      m4_score_yellow: "Pagină cu efort mediu.",
+      m4_score_red: "Pagină încărcată: modul calm poate ajuta.",
+      m4_sc_read: "Timp de citire: {m} min",
+      m4_sc_motion: "Mișcare (animații, redare automată): {n}",
+      m4_sc_over: "Elemente fixe care acoperă conținutul: {n}",
+      m4_sc_contrast: "Texte cu contrast insuficient: {n}",
+      m4_sc_clutter: "Cadre încorporate: {n}",
+      m4_score_note: "Nota este o estimare cu formulă publică (vezi README); nu este o măsură de conformitate.",
+      m4_score_auto: "Pagină încărcată (nota {n}): am pornit modul calm pentru această pagină.",
+      m4_undo: "Anulează",
+      m4_type_on: "Ajutoare pornite pentru: {t}.",
+      m4_type_off: "Nu pe acest site",
+      m4_type_is: "Tipul paginii: {t}.",
+      m4_type_form: "formular",
+      m4_type_article: "articol",
+      m4_type_table: "tabel",
+      m4_type_video: "video",
+      m4_type_other: "altul",
+      m4_learn_yes: "Da",
+      m4_learn_never: "Nu mai propune",
+      m4_learn_zoom: "Ai mărit pagina de mai multe ori. Măresc textul cu 25 % pe toate paginile?",
+      m4_learn_reread: "Te-ai întors de mai multe ori la același loc. Pornesc rigla de citire?",
+      m4_snd_sum: "Pagina are {h} titluri, {l} legături și {f} câmpuri de completat. Timp de citire: aproximativ {m} minute.",
+      pass_title: "Pașaport de setări",
+      pass_hint: "Codul scurt se poate tasta pe alt calculator și duce setările principale. Codul QR duce toate setările. Nimic nu trece printr-un server. Aplicarea unui cod înlocuiește setările de aici.",
+      pass_show: "Arată codul meu",
+      pass_qr_alt: "Cod QR cu toate setările",
+      pass_enter: "Introdu un cod",
+      pass_guest: "Ca oaspete: setările de acum revin la repornirea browserului",
+      pass_apply: "Aplică codul",
+      pass_bad: "Cod nevalid. Verifică literele și cifrele.",
+      pass_ok: "Setările din cod au fost aplicate.",
+      guest_on: "Sesiune de oaspete activă. Setările de dinainte revin la repornirea browserului sau la „Încheie sesiunea de oaspete”.",
+      guest_off: "Sesiunea de oaspete s-a încheiat; setările de dinainte au revenit.",
+      guest_end: "Încheie sesiunea de oaspete",
       ui_simple: "Mod simplu",
       ui_full: "Toate setările",
       ui_simple_hint: "Mod simplu: doar contrast și mărime. Apasă „Toate setările” pentru restul.",
@@ -1180,6 +1262,86 @@ var CLR = (function () {
       m3_rl_added: "Page added to the list.",
       m3_rl_full: "The list reached its limit of {n} pages: the oldest was removed. Export the list to keep everything.",
       ui_search: "Search settings",
+      m_modules4: "New tools (v1.11)",
+      strip: "Reading strip: the text under the pointer or in focus, shown large in a fixed bar",
+      pageScore: "Page traffic light: effort score (0–100) on the extension icon",
+      scoreAuto: "Turn calm mode on automatically on red pages (65 or more)",
+      typeProfile: "Help by page type (form, article, table, video)",
+      learn: "Suggestions from repeated gestures (zooming, re-reading); once each",
+      sound: "Soundscape: short cues for headings, fields and regions while scrolling",
+      pixelContrast: "Contrast from the rendered pixels, for text over images or video (local capture of the visible area; text may flicker briefly)",
+      m4b_qr: "Continue on another device (QR)",
+      m4b_fixcss: "Export fixes as CSS",
+      m4b_letter: "Report to the site",
+      m4b_score: "Page score",
+      m4b_pixel: "Check text over images",
+      m4b_sound: "Spoken page summary",
+      m4_qr_alt: "QR code with the page address and reading position",
+      m4_qr_pos: "The page will open at: “{t}…”",
+      m4_qr_nopos: "No reading position: the code holds only the page address.",
+      m4_qr_ok: "Scan the code with your phone. Nothing is sent anywhere: the code holds only the address.",
+      m4_qr_na: "Cannot make a QR code for this page.",
+      m4_css_none: "No contrast fixes on this page.",
+      m4_css_done: "CSS file saved: {n} rules. Review the selectors before use.",
+      m4_px_start: "Checking text over images…",
+      m4_px_none: "No text over images or video in the visible area.",
+      m4_px_err: "Capturing the visible area failed.",
+      m4_px_done: "Texts checked: {c}; fixed: {f}.",
+      m4_let_title: "Report to the site owner",
+      m4_let_note: "Text prepared locally from what Claritas found on this page. Read and edit it before sending; the extension sends nothing.",
+      m4_let_stmt: "Accessibility statement found:",
+      m4_let_nostmt: "No link to an accessibility statement was found on the page.",
+      m4_let_contact: "Contact address found on the page: {a}",
+      m4_let_nocontact: "No e-mail address was found on the page; look for it on the contact page.",
+      m4_let_save: "Save as text",
+      m4_let_mail: "Open in your e-mail program",
+      m4_let_cap: "You can attach a capture with personal data covered (Alt+Shift+P) and the CSS file with the fixes.",
+      m4_let_subj: "Accessibility problem on {host}",
+      m4_let_hello: "Hello,",
+      m4_let_intro: "I am writing as a user of the page {url} (“{title}”). On {date} I had difficulty reading it, and I am reporting the problems below in the hope that they can be fixed.",
+      m4_let_contrast: "Insufficient text contrast: {n} elements below the {t}:1 ratio of WCAG 2.2 (criterion 1.4.3). Examples (selector: current colour → a colour that meets the ratio):",
+      m4_let_other: "Other problems found by an automated check (rule: number of cases):",
+      m4_let_none: "The automated check found no problems on this page; my difficulty is described below.",
+      m4_let_patch: "On request I can send a CSS file with the colours that solved the problem for me; you can use it as a starting point.",
+      m4_let_limits: "These findings come from an automated check run in my browser with the Claritas extension. They are not a full audit and not a legal assessment.",
+      m4_let_thanks: "Thank you.",
+      m4_score_title: "Page score",
+      m4_score_green: "Easy page to read.",
+      m4_score_yellow: "Page with moderate effort.",
+      m4_score_red: "Heavy page: calm mode may help.",
+      m4_sc_read: "Reading time: {m} min",
+      m4_sc_motion: "Motion (animations, autoplay): {n}",
+      m4_sc_over: "Fixed elements covering the content: {n}",
+      m4_sc_contrast: "Texts with insufficient contrast: {n}",
+      m4_sc_clutter: "Embedded frames: {n}",
+      m4_score_note: "The score is an estimate with a public formula (see the README); it is not a conformance measure.",
+      m4_score_auto: "Heavy page (score {n}): calm mode was turned on for this page.",
+      m4_undo: "Undo",
+      m4_type_on: "Help turned on for: {t}.",
+      m4_type_off: "Not on this site",
+      m4_type_is: "Page type: {t}.",
+      m4_type_form: "form",
+      m4_type_article: "article",
+      m4_type_table: "table",
+      m4_type_video: "video",
+      m4_type_other: "other",
+      m4_learn_yes: "Yes",
+      m4_learn_never: "Stop suggesting",
+      m4_learn_zoom: "You zoomed in several times. Make text 25% larger on all pages?",
+      m4_learn_reread: "You went back to the same place several times. Turn on the reading ruler?",
+      m4_snd_sum: "The page has {h} headings, {l} links and {f} form fields. Reading time: about {m} minutes.",
+      pass_title: "Settings passport",
+      pass_hint: "The short code can be typed on another computer and carries the main settings. The QR code carries all settings. Nothing goes through a server. Applying a code replaces the settings here.",
+      pass_show: "Show my code",
+      pass_qr_alt: "QR code with all settings",
+      pass_enter: "Enter a code",
+      pass_guest: "As a guest: the current settings come back when the browser restarts",
+      pass_apply: "Apply the code",
+      pass_bad: "Invalid code. Check the letters and digits.",
+      pass_ok: "The settings from the code were applied.",
+      guest_on: "Guest session active. The earlier settings come back when the browser restarts or on “End guest session”.",
+      guest_off: "The guest session has ended; the earlier settings are back.",
+      guest_end: "End guest session",
       ui_simple: "Simple mode",
       ui_full: "All settings",
       ui_simple_hint: "Simple mode: contrast and size only. Press “All settings” for the rest.",
@@ -1416,5 +1578,57 @@ var CLR = (function () {
     return s;
   }
 
-  return { siteKey, TINTS, TINT_ORDER, SIMS, AUTO_MODES, sanitize, sanitizeSites, isHex, DEFAULTS, THEMES, THEME_ORDER, FONTS, PRESETS, I18N, LANGS, LANG_NAMES, langCode, loadLang, t, parseColor, hexToRgb, lum, ratio, over, rgbStr, fixColor, cbMatrix, resolve, applyPatch, osAdjust, mergeManaged, syllabify, readability, detectLang, FONT_FILES, UR_LATIN, UR_EXT, CB_MODES: CB_MODES };
+  /* ---------- pașaport de setări (v1.11) ----------
+     Cod scurt, de tastat (CLR-XXXX-XXXX-XXX): setările principale, 50 de biți + un caracter de control, alfabet fără I, L, O, U.
+     Cod complet (CLRF1.…): toate setările diferite de cele implicite, ca JSON în base64url — pentru cod QR sau lipire. Fără rețea. */
+  const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const PFONT = ['default'].concat(Object.keys(FONTS));
+  const pq = (lo, step, max) => ({ e: (v) => Math.max(0, Math.min(max, Math.round((Number(v) - lo) / step))), d: (n) => Math.round((lo + Math.min(n, max) * step) * 100) / 100 });
+  const plst = (a) => ({ e: (v) => Math.max(0, a.indexOf(v)), d: (n) => a[n] || a[0] });
+  const pbl = { e: (v) => (v ? 1 : 0), d: (n) => !!n };
+  const PASS = [['theme', 4, plst(THEME_ORDER)], ['target', 1, { e: (v) => (v >= 7 ? 1 : 0), d: (n) => (n ? 7 : 4.5) }], ['autoFix', 1, pbl], ['textScale', 5, pq(50, 10, 25)], ['lineHeight', 4, pq(0, 0.25, 12)], ['letter', 4, pq(0, 0.05, 10)], ['word', 4, pq(0, 0.1, 10)], ['font', 3, plst(PFONT)], ['tint', 3, plst(TINT_ORDER)], ['cb', 3, plst(CB_MODES)], ['ttsRate', 4, pq(0.5, 0.25, 10)]]
+    .concat(['guide', 'mask', 'focus', 'links', 'cursor', 'noMotion', 'bigTargets', 'calm', 'alignLeft', 'gray', 'strip', 'outline'].map((k) => [k, 1, pbl]));
+  const passSum = (vals) => vals.reduce((s, v) => (s * 31 + v + 7) % 32, 0);
+  function passShort(raw) {
+    const s = sanitize(raw), bits = [0, 1];
+    PASS.forEach((f) => { const v = f[2].e(s[f[0]]); for (let i = f[1] - 1; i >= 0; i--) bits.push((v >> i) & 1); });
+    while (bits.length % 5) bits.push(0);
+    const vals = []; for (let i = 0; i < bits.length; i += 5) vals.push(parseInt(bits.slice(i, i + 5).join(''), 2));
+    const body = vals.map((v) => B32[v]).join('') + B32[passSum(vals)];
+    return 'CLR-' + body.match(/.{1,4}/g).join('-');
+  }
+  function passFull(raw) {
+    const s = sanitize(raw), d = {};
+    Object.keys(s).forEach((k) => { if (k !== 'lang' && k !== 'ttsVoice' && k !== 'enabled' && JSON.stringify(s[k]) !== JSON.stringify(DEFAULTS[k])) d[k] = s[k]; });
+    return 'CLRF1.' + btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  /* → { kind: 'short' | 'full', settings } sau null dacă codul nu e valid. Rezultatul e trecut prin sanitize(). */
+  function passParse(code) {
+    const c0 = String(code || '').trim();
+    if (/^CLRF1\./.test(c0)) {
+      if (c0.length > 8000) return null;
+      try {
+        const b = c0.slice(6).replace(/-/g, '+').replace(/_/g, '/');
+        const o = JSON.parse(decodeURIComponent(escape(atob(b))));
+        if (!isObj(o)) return null;
+        delete o.lang; delete o.ttsVoice; delete o.enabled;
+        return { kind: 'full', settings: sanitize(Object.assign({}, DEFAULTS, o)) };
+      } catch (e) { return null; }
+    }
+    let c = c0.toUpperCase().replace(/[^0-9A-Z]/g, '');
+    if (c.length === 14 && c.slice(0, 3) === 'CLR') c = c.slice(3);
+    c = c.replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V');
+    if (c.length !== 11) return null;
+    const vals = c.split('').map((ch) => B32.indexOf(ch));
+    if (vals.some((v) => v < 0)) return null;
+    const chk = vals.pop();
+    if (passSum(vals) !== chk) return null;
+    const bits = []; vals.forEach((v) => { for (let i = 4; i >= 0; i--) bits.push((v >> i) & 1); });
+    if (bits[0] !== 0 || bits[1] !== 1) return null;
+    let p = 2; const o = {};
+    PASS.forEach((f) => { let v = 0; for (let i = 0; i < f[1]; i++) v = (v << 1) | bits[p++]; o[f[0]] = f[2].d(v); });
+    return { kind: 'short', settings: sanitize(Object.assign({}, DEFAULTS, o)) };
+  }
+
+  return { siteKey, TINTS, passShort, passFull, passParse, TINT_ORDER, SIMS, AUTO_MODES, sanitize, sanitizeSites, isHex, DEFAULTS, THEMES, THEME_ORDER, FONTS, PRESETS, I18N, LANGS, LANG_NAMES, langCode, loadLang, t, parseColor, hexToRgb, lum, ratio, over, rgbStr, fixColor, cbMatrix, resolve, applyPatch, osAdjust, mergeManaged, syllabify, readability, detectLang, FONT_FILES, UR_LATIN, UR_EXT, CB_MODES: CB_MODES };
 })();

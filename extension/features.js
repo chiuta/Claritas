@@ -823,6 +823,7 @@
       case 'hiddenClear': delete HIDDEN[location.hostname]; try { api.storage.local.set({ hidden: HIDDEN }); } catch (e) { } renderHidden(); return { ok: true };
       case 'm2': return CLR.m2 ? CLR.m2.run(msg) : { ok: false };
       case 'm3': return CLR.m3 ? CLR.m3.run(msg) : { ok: false };
+      case 'm4': return CLR.m4 ? CLR.m4.run(msg) : { ok: false };
       case 'ttsState': return { ok: true, on: tts.on, paused: tts.paused };
     }
     return { ok: false };

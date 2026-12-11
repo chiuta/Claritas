@@ -64,3 +64,9 @@ header{position:relative}
 body.simple .sticky,body.simple main>section:not(#p-contrast),body.simple #quick~.search{display:none!important}
 body.simple #p-contrast{display:block!important}
 input[type=checkbox],input[type=radio]{width:24px;height:24px;min-width:24px;min-height:24px}
+
+/* v1.11: coduri QR și pașaport */
+canvas.qr{display:block;max-width:100%;height:auto;margin:8px auto;background:#fff;border:6px solid #fff;image-rendering:pixelated}
+.passcode{font:700 19px ui-monospace,Consolas,monospace;letter-spacing:.06em;user-select:all;overflow-wrap:anywhere;margin:6px 0}
+.passcode:empty{display:none}
+.passin{display:block;margin:8px 0}.passin input{display:block;width:100%;min-height:32px;font:16px ui-monospace,Consolas,monospace;padding:6px 8px;margin-top:4px;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:6px}

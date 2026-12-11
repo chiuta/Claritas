@@ -261,6 +261,25 @@
   </div>
   <p class="hint" id="m3Info" role="status"></p>
   </fieldset>
+  <fieldset id="mod4Fs"><legend data-i18n="m_modules4"></legend>
+  <label class="row"><input type="checkbox" data-k="strip"><span data-i18n="strip"></span></label>
+  <label class="row"><input type="checkbox" data-k="pageScore"><span data-i18n="pageScore"></span></label>
+  <label class="row"><input type="checkbox" data-k="scoreAuto"><span data-i18n="scoreAuto"></span></label>
+  <label class="row"><input type="checkbox" data-k="typeProfile"><span data-i18n="typeProfile"></span></label>
+  <label class="row"><input type="checkbox" data-k="learn"><span data-i18n="learn"></span></label>
+  <label class="row"><input type="checkbox" data-k="sound"><span data-i18n="sound"></span></label>
+  <label class="row"><input type="checkbox" data-k="pixelContrast"><span data-i18n="pixelContrast"></span></label>
+  <div class="profiles">
+    <button type="button" data-m4="qr" data-i18n="m4b_qr"></button>
+    <button type="button" data-m4="fixcss" data-i18n="m4b_fixcss"></button>
+    <button type="button" data-m4="letter" data-i18n="m4b_letter"></button>
+    <button type="button" data-m4="score" data-i18n="m4b_score"></button>
+    <button type="button" data-m4="pixel" data-i18n="m4b_pixel"></button>
+    <button type="button" data-m4="sound" data-i18n="m4b_sound"></button>
+  </div>
+  <p class="hint" id="m4Info" role="status"></p>
+  <div id="qrBox" hidden><canvas id="qrCanvas" class="qr" width="300" height="300" role="img"></canvas><p class="hint" id="qrText"></p></div>
+  </fieldset>
   <fieldset><legend data-i18n="m_calm"></legend>
   <label class="row"><input type="checkbox" data-k="calm"><span data-i18n="calm"></span></label>
   <label class="row"><input type="checkbox" data-k="unstick"><span data-i18n="unstick"></span></label>
@@ -314,6 +333,19 @@
     <button type="button" data-profile="calm" data-i18n="p_calm"></button>
     <button type="button" data-profile="reset" class="danger" data-i18n="p_reset"></button>
   </div>
+  <fieldset id="passFs"><legend data-i18n="pass_title"></legend>
+  <p class="hint" data-i18n="pass_hint"></p>
+  <div class="profiles"><button type="button" id="passShow" data-i18n="pass_show"></button></div>
+  <p id="passCode" class="passcode" role="status"></p>
+  <div id="passQrBox" hidden><canvas id="passQr" class="qr" width="300" height="300" role="img"></canvas></div>
+  <label class="passin"><span data-i18n="pass_enter"></span> <input type="text" id="passIn" autocomplete="off" spellcheck="false" maxlength="8000"></label>
+  <label class="row"><input type="checkbox" id="passGuest"><span data-i18n="pass_guest"></span></label>
+  <div class="profiles">
+    <button type="button" id="passApply" data-i18n="pass_apply"></button>
+    <button type="button" id="guestEnd" class="danger" data-i18n="guest_end" hidden></button>
+  </div>
+  <p class="hint" id="passInfo" role="status"></p>
+  </fieldset>
 </section>
 </main>
 
@@ -330,6 +362,7 @@
 <script src="shared.js"></script>
 <script src="modules.js"></script>
 <script src="report.js"></script>
+<script src="lib/qrcode.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>

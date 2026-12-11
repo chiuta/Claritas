@@ -20,6 +20,18 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     (sender && sender.tab && sender.tab.id != null ? api.tabs.get(sender.tab.id).then((t) => { if (!t.active) throw new Error('hidden-tab'); return go(); }) : go()).then((url) => sendResponse({ url }), (e) => sendResponse({ err: String(e && e.message || e) }));
     return true;
   }
+  /* v1.11 — semaforul paginii: nota de efort apare pe pictogramă, doar pentru fila care a cerut-o */
+  if (msg.type === 'm4-badge') {
+    try {
+      const A = api.action || api.browserAction, id = sender && sender.tab ? sender.tab.id : null;
+      if (A && A.setBadgeText && id != null && (!sender.frameId)) {
+        const text = msg.score == null ? '' : String(Math.max(0, Math.min(100, msg.score | 0)));
+        A.setBadgeText({ tabId: id, text });
+        if (text && A.setBadgeBackgroundColor) A.setBadgeBackgroundColor({ tabId: id, color: msg.level === 'red' ? '#a00000' : msg.level === 'yellow' ? '#7a4b00' : '#006100' });
+      }
+    } catch (e) { }
+    sendResponse({ ok: true }); return;
+  }
   if (msg.type === 'lang') {
     const c = String(msg.code || ''); if (!/^(fr|it|es|pt|de|hu)$/.test(c)) { sendResponse({ dict: null }); return; }
     fetch(api.runtime.getURL('lang/' + c + '.json')).then((r) => r.json()).then((d) => sendResponse({ dict: d }), () => sendResponse({ dict: null }));
@@ -88,3 +100,15 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (api.runtime.onInstalled) api.runtime.onInstalled.addListener(() => { pull(); });
   pull();
 })();
+
+/* ========= v1.11 — mod oaspete (pașaport de setări) =========
+   La aplicarea unui pașaport „ca oaspete”, popup-ul păstrează setările de dinainte în storage.local.guest.
+   La următoarea pornire a browserului sesiunea de oaspete se încheie singură: setările de dinainte revin. */
+function endGuest() {
+  return api.storage.local.get('guest').then((r) => {
+    if (!r || !r.guest || typeof r.guest !== 'object') return null;
+    const g = r.guest;
+    return api.storage.local.set({ settings: g.settings && typeof g.settings === 'object' ? g.settings : {}, sites: g.sites && typeof g.sites === 'object' ? g.sites : {} }).then(() => api.storage.local.remove('guest'));
+  });
+}
+if (api.runtime.onStartup) api.runtime.onStartup.addListener(() => { endGuest().catch(() => { }); });

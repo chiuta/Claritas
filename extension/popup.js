@@ -147,6 +147,60 @@
       box.hidden = false;
     });
   }
+  /* ---------- v1.11: unelte noi (modules4.js), coduri QR, pașaport de setări ---------- */
+  /* Codul QR se desenează aici, în popup (biblioteca nu este injectată în pagini). Returnează false dacă textul nu încape. */
+  function drawQr(canvas, text) {
+    let q = null;
+    for (const lv of ['M', 'L']) { try { q = qrcode(0, lv); q.addData(String(text), 'Byte'); q.make(); break; } catch (e) { q = null; } }
+    if (!q) return false;
+    const n = q.getModuleCount(), m = 4, sc = Math.max(2, Math.floor(300 / (n + 2 * m))), size = (n + 2 * m) * sc;
+    canvas.width = canvas.height = size;
+    const g = canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect((c + m) * sc, (r + m) * sc, sc, sc);
+    return true;
+  }
+  function bindModules4() {
+    $('#qrCanvas').setAttribute('aria-label', tl('m4_qr_alt')); $('#passQr').setAttribute('aria-label', tl('pass_qr_alt'));
+    $$('[data-m4]').forEach((b) => b.addEventListener('click', async () => {
+      const w = b.dataset.m4, i = $('#m4Info');
+      if (w === 'qr') {
+        const r = await feat('m4', { what: 'pos' }); let url = r && r.url ? r.url : '';
+        if (!url) { try { const [tab] = await api.tabs.query({ active: true, currentWindow: true }); url = tab && /^https?:/.test(tab.url || '') ? tab.url : ''; } catch (e) { } }
+        if (url.length > 1500) url = url.split('#')[0];
+        const ok = !!url && url.length <= 1500 && drawQr($('#qrCanvas'), url);
+        $('#qrBox').hidden = !ok; $('#qrText').textContent = ok ? (r && r.frag ? tl('m4_qr_pos', { t: r.text }) : tl('m4_qr_nopos')) : '';
+        i.textContent = ok ? tl('m4_qr_ok') : tl('m4_qr_na'); return;
+      }
+      const r = await feat('m4', { what: w });
+      if (!r || r.inactive) { i.textContent = tl('inactive'); return; }
+      if (w === 'fixcss') { i.textContent = r.n ? tl('m4_css_done', { n: r.n }) : tl('m4_css_none'); return; }
+      if (w === 'sound') { i.textContent = r.text || ''; return; }
+      if (w === 'pixel') { i.textContent = tl('m4_px_start'); }
+      setTimeout(() => window.close(), w === 'pixel' ? 500 : 60);
+    }));
+    /* pașaport */
+    const info = $('#passInfo'), endBtn = $('#guestEnd');
+    const guestState = async () => { try { const r = await api.storage.local.get('guest'); endBtn.hidden = !(r && r.guest); if (r && r.guest && !info.textContent) info.textContent = tl('guest_on'); } catch (e) { } };
+    $('#passShow').addEventListener('click', () => {
+      const s = CLR.sanitize(G);
+      $('#passCode').textContent = CLR.passShort(s);
+      $('#passQrBox').hidden = !drawQr($('#passQr'), CLR.passFull(s));
+    });
+    $('#passApply').addEventListener('click', async () => {
+      const r = CLR.passParse($('#passIn').value);
+      if (!r) { info.textContent = tl('pass_bad'); return; }
+      if (timer) { clearTimeout(timer); await flush(); }
+      const guest = $('#passGuest').checked;
+      if (guest) { try { const cur = await api.storage.local.get(['settings', 'sites', 'guest']); if (!cur.guest) await api.storage.local.set({ guest: { settings: cur.settings && typeof cur.settings === 'object' ? cur.settings : {}, sites: cur.sites && typeof cur.sites === 'object' ? cur.sites : {}, t: Date.now() } }); } catch (e) { } }
+      save({ settings: Object.assign({}, r.settings, { enabled: true, lang: G.lang || 'auto', ttsVoice: G.ttsVoice || '' }) });
+      $('#passIn').value = ''; info.textContent = guest ? tl('guest_on') : tl('pass_ok'); guestState();
+    });
+    endBtn.addEventListener('click', async () => {
+      try { const r = await api.storage.local.get('guest'); if (r && r.guest) { if (timer) { clearTimeout(timer); await flush(); } save({ settings: r.guest.settings || {}, sites: CLR.sanitizeSites(r.guest.sites) }); await api.storage.local.remove('guest'); } } catch (e) { }
+      info.textContent = tl('guest_off'); endBtn.hidden = true;
+    });
+    guestState();
+  }
   function bindModules3() {
     $$('[data-m3]').forEach((b) => b.addEventListener('click', async () => {
       const r = await feat('m3', { what: b.dataset.m3 }), i = $('#m3Info');
@@ -275,7 +329,7 @@
     bind();
     bindMode();
     bindTools();
-    bindModules(); bindModules2(); bindModules3();
+    bindModules(); bindModules2(); bindModules3(); bindModules4();
     render();
     refreshStats(); refreshZoom();
     setTimeout(refreshStats, 900);

@@ -281,6 +281,8 @@
     return base;
   }
 
+  const fixLog = new WeakMap();
+  CLR.eng = { effBg: (el) => effBg(el), orig: (el) => fixLog.get(el) };
   function clearFix(el) {
     if (el.hasAttribute('data-clr-c')) el.removeAttribute('data-clr-c');
     if (el.hasAttribute('data-clr-o')) el.removeAttribute('data-clr-o');
@@ -334,6 +336,7 @@
     }
     if (worst(fg, a) >= need && !onImg) { if (el.hasAttribute('data-clr-o')) el.removeAttribute('data-clr-o'); return; }
     if (dimmed) el.setAttribute('data-clr-o', '1');
+    fixLog.set(el, { fg: CLR.rgbStr(fg), bg: CLR.rgbStr(bi.c) });   /* culorile originale: folosite de exportul CSS (modules4) */
     const cands = bi.stops.map((st) => fixColor({ r: fg.r, g: fg.g, b: fg.b }, st, need + 0.15));
     cands.push({ r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255 });
     const dist = (x) => (x.r - fg.r) ** 2 + (x.g - fg.g) ** 2 + (x.b - fg.b) ** 2;
@@ -613,19 +616,20 @@
   function apply() {
     const r = resolve(G, SITES[CLR.siteKey(SITES, HOST)]);
     S = r.s; active = r.active;
-    if (isTop) { const lc = CLR.langCode(S.lang); if (!CLR.I18N[lc]) CLR.loadLang(lc).then(() => { if (alive() && S) { if (CLR.feat) CLR.feat.onApply(S, active); if (CLR.x) CLR.x.onApply(S, active); if (CLR.m2) CLR.m2.onApply(S, active); if (CLR.m3) CLR.m3.onApply(S, active); } }); }
+    if (isTop) { const lc = CLR.langCode(S.lang); if (!CLR.I18N[lc]) CLR.loadLang(lc).then(() => { if (alive() && S) { if (CLR.feat) CLR.feat.onApply(S, active); if (CLR.x) CLR.x.onApply(S, active); if (CLR.m2) CLR.m2.onApply(S, active); if (CLR.m3) CLR.m3.onApply(S, active); if (CLR.m4) CLR.m4.onApply(S, active); } }); }
     if (S.autoMode !== 'off' && autoNight(S)) S = Object.assign({}, S, { theme: S.autoTheme });
     S = CLR.osAdjust(S, osMedia());
+    if (CLR.m4 && CLR.m4.adjust) S = CLR.m4.adjust(S);   /* ajustări temporare ale paginii (semafor, tip de pagină): nu se scriu în setări */
     autoTimer();
-    if (!active) { teardown(); CLR.ctx = { S, active, HOST, isTop, doc, alive, api, write, command }; if (CLR.feat) CLR.feat.onApply(S, false); if (CLR.x) CLR.x.onApply(S, false); if (CLR.m2) CLR.m2.onApply(S, false); if (CLR.m3) CLR.m3.onApply(S, false); return; }
+    if (!active) { teardown(); CLR.ctx = { S, active, HOST, isTop, doc, alive, api, write, command, reapply: apply }; if (CLR.feat) CLR.feat.onApply(S, false); if (CLR.x) CLR.x.onApply(S, false); if (CLR.m2) CLR.m2.onApply(S, false); if (CLR.m3) CLR.m3.onApply(S, false); if (CLR.m4) CLR.m4.onApply(S, false); return; }
     ensureStyle().textContent = buildCSS(S, 'doc');
     const sc = buildCSS(S, 'shadow');
     shadowStyles.forEach((s) => { s.textContent = sc; });
     ensureSvg();
     updateOverlay();
-    CLR.ctx = { S, active, HOST, isTop, doc, alive, api, write, command };
+    CLR.ctx = { S, active, HOST, isTop, doc, alive, api, write, command, reapply: apply };
     if (CLR.feat) CLR.feat.onApply(S, active);
-    if (CLR.x) CLR.x.onApply(S, active); if (CLR.m2) CLR.m2.onApply(S, active); if (CLR.m3) CLR.m3.onApply(S, active);
+    if (CLR.x) CLR.x.onApply(S, active); if (CLR.m2) CLR.m2.onApply(S, active); if (CLR.m3) CLR.m3.onApply(S, active); if (CLR.m4) CLR.m4.onApply(S, active);
 
     fixOn = !!S.autoFix && (S.theme === 'none' || S.theme === 'dark');
     tsOn = S.textScale !== 100;
