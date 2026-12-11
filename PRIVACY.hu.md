@@ -1,6 +1,6 @@
 # Claritas — Adatvédelmi irányelvek
 
-**1.10.2 verzió · Utolsó frissítés: 2026. nov. 18.** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · Magyar
+**1.11.0 verzió · Utolsó frissítés: 2026. dec. 11.** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · Magyar
 
 > Gépi segítséggel készült fordítás, anyanyelvi lektorálás még nem történt. Eltérés esetén az angol szöveg (PRIVACY.md) az irányadó.
 
@@ -27,6 +27,7 @@ Alapértelmezés szerint soha nem aktívak, vagy csak az Ön kifejezett művelet
 3. **Beállítások szinkronizálása (alapból kikapcsolva)**: a böngésző saját `storage.sync` tárolóját használja, amelyet a böngészőgyártó szinkronizál. Csak a beállítások és az oldalankénti szabályok kerülnek bele, a szótár, jegyzetek, képernyőképek és felvételek soha.
 4. **Eszközön futó MI (alapból kikapcsolva)**: a Chrome Prompt API-ját használja a számítógépen már meglévő modellel. A Claritas nem küld oldalszöveget semmilyen szervernek; a Chrome letöltheti a saját modelljét, ez a Chrome működése.
 5. **Opcionális csomagok** (`-ocr`, `-axe`, `-pdf`): a csomag részei, helyben futnak, nem kezdeményeznek kéréseket.
+6. **Az 1.11-ben hozzáadott eszközök**: a „Jelzés a webhely tulajdonosának” gomb a saját levelezőprogramodat nyitja meg egy piszkozattal, csak akkor, ha megnyomod; a Claritas semmit sem küld el. A QR-kódok helyben készülnek, és csak az oldal címét vagy a beállításaidat tartalmazzák. A képpontos kontrasztellenőrzés a böngészőben rögzíti a látható területet, és a mérés után eldobja a képet.
 
 ## Engedélyek
 - `storage`: a beállítások mentése.

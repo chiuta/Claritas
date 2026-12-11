@@ -632,3 +632,4 @@ pass_ok=Se han aplicado los ajustes del código.
 guest_on=Sesión de invitado activa. Los ajustes anteriores vuelven al reiniciar el navegador o con «Terminar la sesión de invitado».
 guest_off=La sesión de invitado ha terminado; han vuelto los ajustes anteriores.
 guest_end=Terminar la sesión de invitado
+m3_css_export_one=Exportar solo este sitio

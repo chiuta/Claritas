@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versión: 1.10.2 · Última actualización: 2026-11-22**
+**Versión: 1.11.0 · Última actualización: 2026-12-11**
 
 Extensión de accesibilidad todo en uno, gratuita. Sin telemetría, sin red, sin cuentas: todo se queda en tu navegador.
 
@@ -21,6 +21,25 @@ No es una herramienta de conformidad: mejora la lectura para el usuario y no hac
 - **Grabación de pantalla local** con anillos al hacer clic, teclas mostradas y registro de acciones WebVTT.
 - **Perfiles**, ajustes por sitio, exportación/importación JSON, políticas empresariales (managed storage).
 - **8 idiomas**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
+
+## Novedades de la 1.11
+
+Todo está desactivado de forma predeterminada (popup → Más → «Herramientas nuevas (v1.11)»; el pasaporte está en la pestaña Perfiles). Todo se ejecuta en local.
+
+- **Continuar en otro dispositivo**: un código QR con la dirección de la página y la posición de lectura (enlace con fragmento de texto). Sin servidor.
+- **Correcciones como CSS**: exporta las correcciones de color aplicadas por Claritas como hoja de estilo para el desarrollador del sitio.
+- **Aviso al propietario del sitio**: un mensaje listo para editar, con los problemas encontrados, ejemplos, la declaración de accesibilidad del sitio y la dirección de contacto. La extensión no envía nada.
+- **Banda de lectura**: el texto bajo el puntero o con el foco, en grande en una barra fija.
+- **Semáforo de la página**: una nota de esfuerzo de 0 a 100 en el icono; opcionalmente, modo calma automático en las páginas en rojo.
+- **Ayudas según el tipo de página**: los formularios, artículos, tablas y páginas de vídeo reciben ayudas distintas.
+- **Sugerencias a partir de gestos**: tras ampliar o releer repetidamente, una sola sugerencia de cada tipo; se pueden desactivar para siempre.
+- **Paisaje sonoro**: señales breves para títulos, campos y zonas al desplazarse, y un resumen hablado de la página.
+- **Contraste a partir de los píxeles mostrados**: para texto sobre imágenes o vídeo, medido en una captura local de la zona visible.
+- **Pasaporte de ajustes**: un código corto que se puede teclear, o un código QR, lleva tus ajustes a otro ordenador; el modo invitado recupera los ajustes anteriores al reiniciar el navegador.
+
+Fórmula de la nota: tiempo de lectura (2,5 puntos por minuto, 25 como máximo) + movimiento (5 por cada animación sin fin, 8 por cada reproducción automática, 25 como máximo) + elementos fijos que cubren al menos el 15 % de la ventana (10 cada uno, 20 como máximo) + proporción de textos con contraste insuficiente × 80 (20 como máximo) + marcos incrustados (2 cada uno, 10 como máximo). Verde por debajo de 35, amarillo de 35 a 64, rojo desde 65. Es una estimación, no una medida de conformidad.
+
+Límites: los enlaces con fragmento de texto dependen del navegador; la comprobación por píxeles solo cubre la zona visible y el texto puede parpadear un instante; el modo invitado recupera los ajustes pero no borra los resaltados o notas hechos entretanto; ninguna de las herramientas nuevas se ha probado con usuarios ni con lectores de pantalla.
 
 ## Instalación
 
@@ -53,7 +72,7 @@ Sin peticiones de red, sin telemetría, sin cuentas. Las capturas y grabaciones 
 
 - Safari y Samsung Internet no tienen políticas empresariales (managed); Firefox Android no tiene grabación de pantalla.
 - Safari iOS puede recortar las capturas; usa la captura de región o de elemento.
-- Verificado en directo en Chrome; Firefox, Safari y los demás navegadores se revisaron de forma estática.
+- Probado automáticamente en CI en los navegadores actuales de la familia Chromium y en Firefox; para Safari y los demás navegadores, consulta en el flujo de CI qué se ejecuta y qué no. No probado con lectores de pantalla.
 
 ## Resultados medidos
 

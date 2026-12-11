@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md)
 
-**Version: 1.10.2 · Letzte Aktualisierung: 18.11.2026**
+**Version: 1.11.0 · Letzte Aktualisierung: 2026-12-11**
 
 Kostenlose Barrierefreiheits-Erweiterung „Alles in einem“. Keine Telemetrie, kein Netzwerk, keine Konten: Alles bleibt in Ihrem Browser.
 
@@ -21,6 +21,25 @@ Kein Konformitätswerkzeug: Es verbessert das Lesen für die Nutzer und macht ei
 - **Lokale Bildschirmaufnahme** mit Klickringen, angezeigten Tasten und WebVTT-Aktionsprotokoll.
 - **Profile**, Einstellungen pro Website, JSON-Export/-Import, Unternehmensrichtlinien (managed storage).
 - **8 Sprachen**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
+
+## Neu in 1.11
+
+Alles ist standardmäßig aus (Popup → Mehr → „Neue Werkzeuge (v1.11)“; der Pass steht im Reiter Profile). Alles läuft lokal.
+
+- **Auf anderem Gerät fortsetzen**: ein QR-Code mit Seitenadresse und Leseposition (Link mit Textfragment). Kein Server.
+- **Korrekturen als CSS**: exportiert die von Claritas angewandten Farbkorrekturen als Stylesheet für die Entwickler der Website.
+- **Meldung an den Betreiber der Website**: eine Nachricht zum Anpassen, mit den gefundenen Problemen, Beispielen, der Erklärung zur Barrierefreiheit der Website und der Kontaktadresse. Die Erweiterung sendet nichts.
+- **Leseleiste**: der Text unter dem Zeiger oder im Fokus, groß in einer festen Leiste.
+- **Seitenampel**: ein Aufwandswert von 0 bis 100 auf dem Symbol; wahlweise automatischer Ruhemodus auf roten Seiten.
+- **Hilfen nach Seitentyp**: Formulare, Artikel, Tabellen und Videoseiten erhalten unterschiedliche Hilfen.
+- **Vorschläge aus Gesten**: nach wiederholtem Zoomen oder erneutem Lesen je ein einziger Vorschlag; dauerhaft abschaltbar.
+- **Klanglandschaft**: kurze Signale für Überschriften, Felder und Bereiche beim Scrollen sowie eine gesprochene Seitenübersicht.
+- **Kontrast aus den angezeigten Pixeln**: für Text über Bildern oder Videos, gemessen an einer lokalen Aufnahme des sichtbaren Bereichs.
+- **Einstellungspass**: ein kurzer, eintippbarer Code oder ein QR-Code bringt die Einstellungen auf einen anderen Computer; der Gastmodus stellt beim Neustart des Browsers die vorherigen Einstellungen wieder her.
+
+Formel des Werts: Lesezeit (2,5 Punkte pro Minute, höchstens 25) + Bewegung (5 je Endlosanimation, 8 je automatischer Wiedergabe, höchstens 25) + feste Elemente, die mindestens 15 % des Fensters verdecken (je 10, höchstens 20) + Anteil der Texte mit unzureichendem Kontrast × 80 (höchstens 20) + eingebettete Rahmen (je 2, höchstens 10). Grün unter 35, Gelb 35–64, Rot ab 65. Es ist eine Schätzung, kein Konformitätsmaß.
+
+Grenzen: Links mit Textfragment hängen vom Browser ab; die Pixelprüfung erfasst nur den sichtbaren Bereich, und der Text kann kurz flackern; der Gastmodus stellt die Einstellungen wieder her, löscht aber keine zwischenzeitlich gemachten Markierungen oder Notizen; keines der neuen Werkzeuge wurde mit Nutzerinnen und Nutzern oder mit Screenreadern getestet.
 
 ## Installation
 
@@ -53,7 +72,7 @@ Keine Netzwerkanfragen, keine Telemetrie, keine Konten. Bildschirmfotos und Aufn
 
 - Safari und Samsung Internet haben keine Unternehmensrichtlinien (managed); Firefox Android hat keine Bildschirmaufnahme.
 - Safari iOS kann Bildschirmfotos beschneiden; nutzen Sie die Bereichs- oder Elementaufnahme.
-- Live in Chrome geprüft; Firefox, Safari und die übrigen Browser wurden statisch begutachtet.
+- Automatisch in der CI auf aktuellen Browsern der Chromium-Familie und auf Firefox getestet; für Safari und die übrigen Browser siehe im CI-Workflow, was läuft und was nicht. Nicht mit Screenreadern getestet.
 
 ## Gemessene Ergebnisse
 

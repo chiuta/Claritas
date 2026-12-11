@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
-**Verzió: 1.10.2 · Utolsó frissítés: 2026. 11. 18.**
+**Verzió: 1.11.0 · Utolsó frissítés: 2026-12-11**
 
 Ingyenes, mindent egyben tartalmazó akadálymentesítő bővítmény. Nincs telemetria, nincs hálózat, nincs fiók: minden a böngészőjében marad.
 
@@ -21,6 +21,25 @@ Nem megfelelőségi eszköz: javítja az olvasást a felhasználónak, de nem te
 - **Helyi képernyőfelvétel** kattintásgyűrűkkel, megjelenített billentyűkkel és WebVTT műveletnaplóval.
 - **Profilok**, oldalankénti beállítások, JSON exportálás/importálás, vállalati szabályzatok (managed storage).
 - **8 nyelv**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
+
+## Újdonságok az 1.11-ben
+
+Alapértelmezés szerint minden ki van kapcsolva (felugró ablak → Továbbiak → „Új eszközök (v1.11)”; az útlevél a Profilok lapon található). Minden helyben fut.
+
+- **Folytatás másik eszközön**: QR-kód az oldal címével és az olvasási pozícióval (szövegtöredékes hivatkozás). Kiszolgáló nélkül.
+- **Javítások CSS-ként**: a Claritas által alkalmazott színjavítások exportálása stíluslapként a webhely fejlesztőjének.
+- **Jelzés a webhely tulajdonosának**: szerkeszthető üzenet a talált problémákkal, példákkal, a webhely akadálymentesítési nyilatkozatával és a kapcsolattartási címmel. A bővítmény semmit sem küld el.
+- **Olvasósáv**: a mutató alatti vagy fókuszban lévő szöveg nagy betűkkel, rögzített sávban.
+- **Oldaljelző lámpa**: 0 és 100 közötti erőfeszítési pontszám az ikonon; igény szerint automatikus nyugodt mód a piros oldalakon.
+- **Segítség az oldal típusa szerint**: az űrlapok, cikkek, táblázatok és videós oldalak más-más segítséget kapnak.
+- **Javaslatok mozdulatok alapján**: ismételt nagyítás vagy újraolvasás után egy-egy javaslat; végleg kikapcsolhatók.
+- **Hangtérkép**: rövid jelzések címsorokhoz, mezőkhöz és területekhez görgetéskor, valamint az oldal felolvasott összegzése.
+- **Kontraszt a megjelenített képpontokból**: képek vagy videó feletti szöveghez, a látható terület helyi rögzítésén mérve.
+- **Beállítás-útlevél**: egy rövid, begépelhető kód vagy QR-kód viszi át a beállításokat egy másik számítógépre; a vendég mód a böngésző újraindításakor visszaállítja a korábbi beállításokat.
+
+A pontszám képlete: olvasási idő (percenként 2,5 pont, legfeljebb 25) + mozgás (végtelen animációnként 5, automatikus lejátszásonként 8, legfeljebb 25) + az ablak legalább 15%-át takaró rögzített elemek (egyenként 10, legfeljebb 20) + az elégtelen kontrasztú szövegek aránya × 80 (legfeljebb 20) + beágyazott keretek (egyenként 2, legfeljebb 10). Zöld 35 alatt, sárga 35–64, piros 65-től. Ez becslés, nem megfelelőségi mérőszám.
+
+Korlátok: a szövegtöredékes hivatkozások a böngészőtől függenek; a képpontos ellenőrzés csak a látható területet fedi le, és a szöveg egy pillanatra villoghat; a vendég mód visszaállítja a beállításokat, de nem törli a közben készült kiemeléseket vagy jegyzeteket; az új eszközök egyikét sem teszteltük felhasználókkal vagy képernyőolvasókkal.
 
 ## Telepítés
 
@@ -53,7 +72,7 @@ Nincsenek hálózati kérések, nincs telemetria, nincs fiók. A képernyőképe
 
 - A Safari és a Samsung Internet nem támogat vállalati (managed) szabályzatokat; a Firefox Androidon nincs képernyőfelvétel.
 - A Safari iOS levághatja a képernyőképeket; használja a terület- vagy elemrögzítést.
-- Élőben Chrome-ban ellenőrizve; a Firefoxot, a Safarit és a többi böngészőt statikusan vizsgáltuk.
+- Automatikusan tesztelve a CI-ben a Chromium-család jelenlegi böngészőin és Firefoxon; a Safari és a többi böngésző esetében lásd a CI-munkafolyamatban, mi fut és mi nem. Képernyőolvasókkal nem tesztelve.
 
 ## Mért eredmények
 

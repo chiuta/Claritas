@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version: 1.10.2 · Last updated: 2026-11-22**
+**Version: 1.11.0 · Last updated: 2026-12-11**
 
 Free all-in-one accessibility extension. No telemetry, no network, no accounts: everything stays in your browser.
 
@@ -21,6 +21,25 @@ Not a compliance tool: it improves reading for the user and does not make a webs
 - **Local screen recording** with click and key overlay and a WebVTT action log.
 - **Profiles**, per-site settings, JSON export/import, enterprise policies (managed storage).
 - **8 languages**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
+
+## New in 1.11
+
+All off by default (popup → More → “New tools (v1.11)”; the passport is in the Profiles tab). Everything runs locally.
+
+- **Continue on another device**: a QR code with the page address and your reading position (a text-fragment link). No server.
+- **Fixes as CSS**: export the colour corrections Claritas applied as a stylesheet for the site’s developer.
+- **Report to the site owner**: a ready-to-edit message with the problems found, examples, the site’s accessibility statement and contact address. The extension sends nothing.
+- **Reading strip**: the text under the pointer or in focus, shown large in a fixed bar.
+- **Page traffic light**: an effort score from 0 to 100 on the icon; optional automatic calm mode on red pages.
+- **Help by page type**: form, article, table and video pages get different aids.
+- **Suggestions from gestures**: after repeated zooming or re-reading, one suggestion each; they can be turned off for good.
+- **Soundscape**: short cues for headings, fields and regions while scrolling, plus a spoken page summary.
+- **Contrast from rendered pixels**: for text over images or video, measured on a local capture of the visible area.
+- **Settings passport**: a short code you can type, or a QR code, carries your settings to another computer; guest mode brings the previous settings back when the browser restarts.
+
+Score formula: reading time (2.5 points per minute, at most 25) + motion (5 per endless animation, 8 per autoplaying media, at most 25) + fixed elements covering at least 15% of the window (10 each, at most 20) + share of texts failing contrast × 80 (at most 20) + embedded frames (2 each, at most 10). Green below 35, yellow 35–64, red from 65. It is an estimate, not a conformance measure.
+
+Limits: text-fragment links depend on the browser; the pixel check covers only the visible area and the text may flicker briefly; guest mode restores settings but does not erase highlights or notes made meanwhile; none of the new tools has been tested with users or with screen readers.
 
 ## Installation
 
@@ -53,6 +72,7 @@ No network requests, no telemetry, no accounts. Screenshots and recordings are c
 
 - Safari and Samsung Internet have no enterprise (managed) policies; Firefox Android has no screen recording.
 - Safari iOS may crop screenshots; use region or element capture.
+- Tested automatically in CI on current Chromium-family browsers and Firefox; for Safari and the other browsers, see the CI workflow for what does and does not run. Not tested with screen readers.
 
 ## Measured results
 

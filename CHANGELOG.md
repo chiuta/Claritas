@@ -1,13 +1,30 @@
 # Changelog
 
+## 1.11.0 — 11 Dec 2026
+New tools, all off by default (popup → More → “New tools (v1.11)”; the passport is in Profiles). Everything runs locally; one new file `modules4.js`, test `t24_v111.py` (53 checks).
+- **Continue on another device:** QR code with the page address and the reading position as a text-fragment link; the phrase is lengthened until it is unique on the page, otherwise only the address is encoded. The QR library (qrcode-generator, MIT) is loaded only in the popup, never in pages.
+- **Fixes as CSS:** the colour corrections applied on the page exported as a commented stylesheet (heuristic selectors without generated class names).
+- **Report to the site owner:** editable message in the page’s language with the failing elements, examples, other automated findings, the accessibility-statement link and contact address found on the page; copy, save as text or open in the e-mail program. States that it is not a full audit or a legal assessment.
+- **Reading strip:** text under the pointer or in focus re-shown large in a fixed bar (hidden from screen readers because it duplicates content).
+- **Page traffic light:** effort score 0–100 on the toolbar icon with a published formula (README); optional automatic calm mode on red pages, applied to the page only and never written to settings.
+- **Help by page type:** form, article, table and video pages get different aids; “Not on this site” is remembered.
+- **Suggestions from gestures:** after three zoom-ins or repeated re-reading, one suggestion each; “Stop suggesting” turns the feature off.
+- **Soundscape:** short Web Audio cues for headings, fields and regions while scrolling; spoken page summary.
+- **Contrast from rendered pixels:** for text over images, gradients or video the visible area is captured locally and the real pixels behind the text are measured; the text becomes white or black, or gets a semi-opaque plate when neither is enough. Covers the gap listed under “Not measured” for same-window content; it only sees the visible area and the text flickers briefly during the capture.
+- **Settings passport:** a short typable code (`CLR-XXXX-XXXX-XXX`, main settings, with a check character) and a full code as QR; guest mode keeps the previous settings aside and restores them when the browser restarts or on request.
+- **Per-site CSS:** new “Export this site only” button (a recipe file for one site; the existing import accepts it).
+- **Observatory:** `observatory.yml` runs the contrast benchmark weekly and appends aggregate figures only (no page addresses) to the `observatory` branch.
+- **Docs:** “New in 1.11” section in all 8 READMEs with the score formula and limits; the stale README line saying Firefox and Safari were only “statically analysed” is replaced; privacy policy item 6 in 8 languages.
+- **Not verified:** none of the new tools has been tested with users or with screen readers; text-fragment navigation was verified in Chrome only; the pixel check was verified on synthetic pages only.
+
+## 1.10.3 — 19 Nov 2026
+- **Site:** the landing page (`site/index.html`) runs in older browsers (Chrome/Edge 55+, Firefox 52+, Safari 10.1+/iOS 10.3+): fff-kit 1.8.0 compatibility layer and ES2017 syntax. This concerns the web page only, not the extension builds. Checked with an ES2017 parser and in a simulated old engine, not on real old devices.
+
 ## 1.10.2 — 18 Nov 2026
 - **Accessibility fixes found by an independent audit (axe-core on our own pages):** the popup's A−/A+ buttons now include their visible text in the accessible name (WCAG 2.5.3); the two install-command blocks on the site are keyboard-focusable (WCAG 2.1.1). New test `t23_axe_self.py` + workflow `a11y-self.yml`: popup in 8 languages × every tab × simple mode, and the site in 8 languages — 0 violations after the fixes.
 - **Benchmark:** `tools/contrast_benchmark.py` now also runs the axe-core `color-contrast` rule (third-party, not written by us), adds a control measurement without the extension, excludes pages that change on their own, and writes a per-page table. Results are in the READMEs.
 - **Docs:** a “Measured results” section in all 8 READMEs and on the site (axe-core: 292 failing elements without Claritas → 0 with, 20 public pages; an earlier run left 11 and one page one element worse; what was not measured is listed); the site's “last updated” date was stale (13 Nov) and is fixed; test fixtures no longer name a real institution; the benchmark URL list no longer contains an institutional site.
 - **Hardening:** the dictionary link for selected text validates the language code before building the URL; README dates made consistent in all 8 languages.
-
-## Unreleased
-- **Site:** the landing page (`site/index.html`) runs in older browsers (Chrome/Edge 55+, Firefox 52+, Safari 10.1+/iOS 10.3+): fff-kit 1.8.0 compatibility layer and ES2017 syntax. This concerns the web page only, not the extension builds. Checked with an ES2017 parser and in a simulated old engine, not on real old devices.
 
 ## 1.10.1 — 18 Nov 2026
 - **Popup:** new *Simple mode* (contrast and size only, remembered); checkboxes enlarged to 24×24 px (WCAG 2.2 target size). New test `t22_popup_a11y.py` (accessible names, targets, mode, persistence).

@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Português** · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versão: 1.10.2 · Última atualização: 2026-11-22**
+**Versão: 1.11.0 · Última atualização: 2026-12-11**
 
 Extensão de acessibilidade tudo em um, gratuita. Sem telemetria, sem rede, sem contas: tudo fica no seu navegador.
 
@@ -21,6 +21,25 @@ Não é uma ferramenta de conformidade: melhora a leitura para o utilizador e n�
 - **Gravação de ecrã local** com anéis ao clicar, teclas mostradas e registo de ações WebVTT.
 - **Perfis**, definições por site, exportação/importação JSON, políticas empresariais (managed storage).
 - **8 idiomas**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
+
+## Novidades da 1.11
+
+Tudo vem desativado por predefinição (popup → Mais → «Novas ferramentas (v1.11)»; o passaporte está no separador Perfis). Tudo corre localmente.
+
+- **Continuar noutro dispositivo**: um código QR com o endereço da página e a posição de leitura (ligação com fragmento de texto). Sem servidor.
+- **Correções como CSS**: exporta as correções de cor aplicadas pelo Claritas como folha de estilo para o programador do site.
+- **Aviso ao proprietário do site**: uma mensagem pronta a editar, com os problemas encontrados, exemplos, a declaração de acessibilidade do site e o endereço de contacto. A extensão não envia nada.
+- **Faixa de leitura**: o texto sob o ponteiro ou em foco, em grande numa barra fixa.
+- **Semáforo da página**: uma nota de esforço de 0 a 100 no ícone; opcionalmente, modo calmo automático nas páginas a vermelho.
+- **Ajudas conforme o tipo de página**: formulários, artigos, tabelas e páginas de vídeo recebem ajudas diferentes.
+- **Sugestões a partir de gestos**: após ampliar ou reler repetidamente, uma só sugestão de cada tipo; podem ser desligadas de vez.
+- **Paisagem sonora**: sinais curtos para títulos, campos e zonas ao deslocar, e um resumo falado da página.
+- **Contraste a partir dos píxeis apresentados**: para texto sobre imagens ou vídeo, medido numa captura local da área visível.
+- **Passaporte de definições**: um código curto que se pode digitar, ou um código QR, leva as suas definições para outro computador; o modo convidado repõe as definições anteriores ao reiniciar o navegador.
+
+Fórmula da nota: tempo de leitura (2,5 pontos por minuto, no máximo 25) + movimento (5 por cada animação sem fim, 8 por cada reprodução automática, no máximo 25) + elementos fixos que cobrem pelo menos 15 % da janela (10 cada, no máximo 20) + proporção de textos com contraste insuficiente × 80 (no máximo 20) + molduras incorporadas (2 cada, no máximo 10). Verde abaixo de 35, amarelo de 35 a 64, vermelho a partir de 65. É uma estimativa, não uma medida de conformidade.
+
+Limites: as ligações com fragmento de texto dependem do navegador; a verificação por píxeis cobre apenas a área visível e o texto pode piscar por um instante; o modo convidado repõe as definições, mas não apaga os destaques ou notas feitos entretanto; nenhuma das novas ferramentas foi testada com utilizadores nem com leitores de ecrã.
 
 ## Instalação
 
@@ -53,7 +72,7 @@ Sem pedidos de rede, sem telemetria, sem contas. As capturas e gravações são 
 
 - Safari e Samsung Internet não têm políticas empresariais (managed); o Firefox Android não tem gravação de ecrã.
 - O Safari iOS pode cortar as capturas; use a captura de região ou de elemento.
-- Verificado em direto no Chrome; Firefox, Safari e os restantes navegadores foram analisados estaticamente.
+- Testado automaticamente em CI nos navegadores atuais da família Chromium e no Firefox; para o Safari e os restantes navegadores, veja no fluxo de CI o que é e não é executado. Não testado com leitores de ecrã.
 
 ## Resultados medidos
 

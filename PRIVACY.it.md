@@ -1,6 +1,6 @@
 # Claritas — Informativa sulla privacy
 
-**Versione 1.10.2 · Ultimo aggiornamento: 18 nov 2026** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · Italiano · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
+**Versione 1.11.0 · Ultimo aggiornamento: 11 dic 2026** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · Italiano · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
 
 > Traduzione assistita da macchina, non ancora rivista da un madrelingua. In caso di differenze prevale il testo inglese (PRIVACY.md).
 
@@ -27,6 +27,7 @@ Mai attivi per impostazione predefinita, oppure solo su tua azione esplicita:
 3. **Sincronizzazione delle impostazioni (disattivata per impostazione predefinita)**: usa il `storage.sync` del browser, sincronizzato dal produttore del browser. Include solo impostazioni e regole per sito, mai dizionario, note, screenshot o registrazioni.
 4. **IA sul dispositivo (disattivata per impostazione predefinita)**: usa la Prompt API di Chrome con il modello già presente sul computer. Claritas non invia testo delle pagine ad alcun server; Chrome può scaricare il proprio modello, ed è comportamento di Chrome.
 5. **Pacchetti facoltativi** (`-ocr`, `-axe`, `-pdf`): inclusi ed eseguiti in locale; non effettuano richieste.
+6. **Strumenti aggiunti nella 1.11**: il pulsante «Segnalazione al proprietario del sito» apre il tuo programma di posta con una bozza, solo quando lo premi; Claritas non invia nulla. I codici QR sono disegnati in locale e contengono solo l'indirizzo della pagina o le tue impostazioni. Il controllo del contrasto dai pixel cattura l'area visibile nel browser e scarta l'immagine dopo la misura.
 
 ## Autorizzazioni
 - `storage`: salvare le impostazioni.

@@ -1,6 +1,6 @@
 # Claritas — Politique de confidentialité
 
-**Version 1.10.2 · Dernière mise à jour : 18 nov. 2026** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · Français · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
+**Version 1.11.0 · Dernière mise à jour : 11 déc. 2026** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · Français · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
 
 > Traduction assistée par machine, pas encore relue par un locuteur natif. En cas de différence, le texte anglais (PRIVACY.md) prévaut.
 
@@ -27,6 +27,7 @@ Jamais activés par défaut, ou seulement sur votre action explicite :
 3. **Synchronisation des réglages (désactivée par défaut)** : utilise le `storage.sync` de votre navigateur, synchronisé par son éditeur. Seuls les réglages et les règles par site sont inclus, jamais le dictionnaire, les notes, les captures ni les enregistrements.
 4. **IA sur l'appareil (désactivée par défaut)** : utilise l'API Prompt de Chrome avec le modèle déjà présent sur votre ordinateur. Claritas n'envoie aucun texte de page à un serveur ; Chrome peut télécharger son propre modèle, ce qui relève de Chrome.
 5. **Paquets facultatifs** (`-ocr`, `-axe`, `-pdf`) : inclus et exécutés localement ; ils ne font aucune requête.
+6. **Outils ajoutés dans la 1.11** : le bouton « Signalement au propriétaire du site » ouvre votre propre logiciel de messagerie avec un brouillon, uniquement lorsque vous l'actionnez ; Claritas n'envoie rien. Les codes QR sont dessinés localement et ne contiennent que l'adresse de la page ou vos réglages. La vérification du contraste par pixels capture la zone visible dans le navigateur et abandonne l'image après la mesure.
 
 ## Autorisations
 - `storage` : enregistrer vos réglages.

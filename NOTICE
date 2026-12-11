@@ -3,3 +3,6 @@ Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) <alexio@trom.tf>
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 Versions released before 2026-12-02 were released under the MIT License.
+
+This product bundles qrcode-generator 2.0.4 (extension/lib/qrcode.js), Copyright (c) 2009 Kazuhiko Arase, MIT licence;
+see extension/lib/LICENSE-qrcode-generator.txt. It is loaded only in the popup.

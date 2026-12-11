@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune: 1.10.2 · Ultima actualizare: 2026-11-22**
+**Versiune: 1.11.0 · Ultima actualizare: 2026-12-11**
 
 Extensie gratuită de accesibilitate all-in-one. Fără telemetrie, fără rețea, fără conturi: totul rămâne în browserul tău.
 
@@ -21,6 +21,25 @@ Nu este un instrument de conformitate: îmbunătățește citirea pentru utiliza
 - **Înregistrare locală a ecranului** cu inele la clic, taste afișate și jurnal de acțiuni WebVTT.
 - **Profile**, setări per site, export/import JSON, politici de întreprindere (managed storage).
 - **8 limbi**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
+
+## Noutăți în 1.11
+
+Toate sunt oprite implicit (popup → Mai mult → „Unelte noi (v1.11)”; pașaportul este în fila Profile). Totul rulează local.
+
+- **Continuă pe alt dispozitiv**: un cod QR cu adresa paginii și poziția de citire (legătură cu fragment de text). Fără server.
+- **Corecții ca CSS**: exportă corecțiile de culoare aplicate de Claritas ca foaie de stil pentru dezvoltatorul site-ului.
+- **Sesizare către proprietarul site-ului**: un mesaj gata de editat, cu problemele găsite, exemple, declarația de accesibilitate a site-ului și adresa de contact. Extensia nu trimite nimic.
+- **Bandă de citire**: textul de sub cursor sau din focus, afișat mare într-o fâșie fixă.
+- **Semaforul paginii**: o notă de efort de la 0 la 100 pe pictogramă; opțional, mod calm automat pe paginile roșii.
+- **Ajutoare după tipul paginii**: formularele, articolele, tabelele și paginile video primesc ajutoare diferite.
+- **Propuneri din gesturi**: după măriri sau recitiri repetate, câte o singură propunere; se pot opri definitiv.
+- **Peisaj sonor**: semnale scurte pentru titluri, câmpuri și zone la derulare, plus un rezumat vorbit al paginii.
+- **Contrast din pixelii afișați**: pentru text peste imagini sau video, măsurat pe o captură locală a zonei vizibile.
+- **Pașaport de setări**: un cod scurt, care se poate tasta, sau un cod QR duce setările pe alt calculator; modul oaspete readuce setările de dinainte la repornirea browserului.
+
+Formula notei: timp de citire (2,5 puncte pe minut, cel mult 25) + mișcare (5 pentru fiecare animație fără sfârșit, 8 pentru fiecare redare automată, cel mult 25) + elemente fixe care acoperă cel puțin 15 % din fereastră (10 fiecare, cel mult 20) + ponderea textelor cu contrast insuficient × 80 (cel mult 20) + cadre încorporate (2 fiecare, cel mult 10). Verde sub 35, galben 35–64, roșu de la 65. Este o estimare, nu o măsură de conformitate.
+
+Limite: legăturile cu fragment de text depind de browser; verificarea din pixeli acoperă doar zona vizibilă, iar textul poate pâlpâi o clipă; modul oaspete readuce setările, dar nu șterge evidențierile sau notele făcute între timp; niciuna dintre uneltele noi nu a fost testată cu utilizatori sau cu cititoare de ecran.
 
 ## Instalare
 
@@ -53,7 +72,7 @@ Fără telemetrie, fără conturi, fără servere proprii. Capturile și înregi
 
 - Safari și Samsung Internet nu au politici de întreprindere (managed); Firefox Android nu are înregistrare de ecran.
 - Safari iOS poate decupa capturile; folosește captura de regiune sau de element.
-- Verificat live în Chrome; Firefox, Safari și celelalte browsere au fost analizate static.
+- Testat automat în CI pe browserele actuale din familia Chromium și pe Firefox; pentru Safari și celelalte browsere, vezi în fluxul CI ce rulează și ce nu. Netestat cu cititoare de ecran.
 
 ## Rezultate măsurate
 

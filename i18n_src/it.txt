@@ -632,3 +632,4 @@ pass_ok=Le impostazioni del codice sono state applicate.
 guest_on=Sessione ospite attiva. Le impostazioni precedenti tornano al riavvio del browser o con «Termina la sessione ospite».
 guest_off=La sessione ospite è terminata; le impostazioni precedenti sono tornate.
 guest_end=Termina la sessione ospite
+m3_css_export_one=Esporta solo questo sito

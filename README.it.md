@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versione: 1.10.2 · Ultimo aggiornamento: 2026-11-22**
+**Versione: 1.11.0 · Ultimo aggiornamento: 2026-12-11**
 
 Estensione di accessibilità tutto-in-uno, gratuita. Nessuna telemetria, nessuna rete, nessun account: tutto resta nel tuo browser.
 
@@ -21,6 +21,25 @@ Non è uno strumento di conformità: migliora la lettura per l'utente e non rend
 - **Registrazione locale dello schermo** con anelli al clic, tasti mostrati e registro delle azioni WebVTT.
 - **Profili**, impostazioni per sito, esportazione/importazione JSON, criteri aziendali (managed storage).
 - **8 lingue**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
+
+## Novità della 1.11
+
+Tutto è disattivato per impostazione predefinita (popup → Altro → «Nuovi strumenti (v1.11)»; il passaporto è nella scheda Profili). Tutto funziona in locale.
+
+- **Continua su un altro dispositivo**: un codice QR con l’indirizzo della pagina e la posizione di lettura (link con frammento di testo). Nessun server.
+- **Correzioni come CSS**: esporta le correzioni di colore applicate da Claritas come foglio di stile per lo sviluppatore del sito.
+- **Segnalazione al proprietario del sito**: un messaggio pronto da modificare, con i problemi trovati, esempi, la dichiarazione di accessibilità del sito e l’indirizzo di contatto. L’estensione non invia nulla.
+- **Striscia di lettura**: il testo sotto il puntatore o a fuoco, mostrato in grande in una barra fissa.
+- **Semaforo della pagina**: un punteggio di sforzo da 0 a 100 sull’icona; facoltativa, la modalità calma automatica sulle pagine rosse.
+- **Aiuti in base al tipo di pagina**: moduli, articoli, tabelle e pagine video ricevono aiuti diversi.
+- **Suggerimenti dai gesti**: dopo zoom o riletture ripetuti, un solo suggerimento ciascuno; si possono disattivare per sempre.
+- **Paesaggio sonoro**: brevi segnali per titoli, campi e aree durante lo scorrimento, più un riepilogo vocale della pagina.
+- **Contrasto dai pixel visualizzati**: per il testo su immagini o video, misurato su una cattura locale dell’area visibile.
+- **Passaporto delle impostazioni**: un codice breve da digitare, o un codice QR, porta le impostazioni su un altro computer; la modalità ospite ripristina le impostazioni precedenti al riavvio del browser.
+
+Formula del punteggio: tempo di lettura (2,5 punti al minuto, al massimo 25) + movimento (5 per ogni animazione senza fine, 8 per ogni riproduzione automatica, al massimo 25) + elementi fissi che coprono almeno il 15% della finestra (10 ciascuno, al massimo 20) + quota di testi con contrasto insufficiente × 80 (al massimo 20) + riquadri incorporati (2 ciascuno, al massimo 10). Verde sotto 35, giallo 35–64, rosso da 65. È una stima, non una misura di conformità.
+
+Limiti: i link con frammento di testo dipendono dal browser; il controllo dai pixel copre solo l’area visibile e il testo può lampeggiare un attimo; la modalità ospite ripristina le impostazioni ma non cancella evidenziazioni o note fatte nel frattempo; nessuno dei nuovi strumenti è stato provato con utenti o con lettori di schermo.
 
 ## Installazione
 
@@ -53,7 +72,7 @@ Nessuna richiesta di rete, nessuna telemetria, nessun account. Schermate e regis
 
 - Safari e Samsung Internet non hanno criteri aziendali (managed); Firefox Android non ha la registrazione dello schermo.
 - Safari iOS può ritagliare le schermate; usa l’acquisizione di regione o di elemento.
-- Verificato dal vivo in Chrome; Firefox, Safari e gli altri browser sono stati analizzati in modo statico.
+- Testato automaticamente in CI sui browser attuali della famiglia Chromium e su Firefox; per Safari e gli altri browser, vedi nel flusso CI che cosa viene eseguito e che cosa no. Non testato con lettori di schermo.
 
 ## Risultati misurati
 

@@ -631,5 +631,6 @@
 "pass_ok": "As definições do código foram aplicadas.",
 "guest_on": "Sessão de convidado ativa. As definições anteriores voltam ao reiniciar o navegador ou com «Terminar a sessão de convidado».",
 "guest_off": "A sessão de convidado terminou; as definições anteriores voltaram.",
-"guest_end": "Terminar a sessão de convidado"
+"guest_end": "Terminar a sessão de convidado",
+"m3_css_export_one": "Exportar só este site"
 }

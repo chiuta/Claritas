@@ -49,7 +49,7 @@ async def measure(ctx, url, wait_ms):
         await pg.close()
 LAUNCH = {'executable_path': os.environ['CHROME_PATH']} if os.environ.get('CHROME_PATH') else {'channel': 'chrome'}
 async def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--urls', default='tools/benchmark_urls.txt'); ap.add_argument('--ext', default='dist/chromium'); ap.add_argument('--out', default='contrast_benchmark.json'); ap.add_argument('--wait', type=int, default=2500); ap.add_argument('--min', type=int, default=20); ap.add_argument('--axe', default=None)
+    ap = argparse.ArgumentParser(); ap.add_argument('--urls', default='tools/benchmark_urls.txt'); ap.add_argument('--ext', default='dist/chromium'); ap.add_argument('--out', default='contrast_benchmark.json'); ap.add_argument('--wait', type=int, default=2500); ap.add_argument('--min', type=int, default=20); ap.add_argument('--axe', default=None); ap.add_argument('--aggregate', default=None, help='scrie doar rezumatul agregat (fără adrese) în acest fișier'); ap.add_argument('--quiet', action='store_true', help='nu tipări adresele paginilor (observator public agregat)')
     a = ap.parse_args(); ext = str(pathlib.Path(a.ext).resolve())
     global AXE_SRC
     if a.axe: AXE_SRC = open(a.axe, encoding='utf-8').read()
@@ -62,7 +62,7 @@ async def main():
         await sw.evaluate("() => chrome.storage.local.set({settings:{enabled:true,autoFix:true,target:4.5}})")
         for u in urls:
             b = await measure(base, u, a.wait); x = await measure(withx, u, a.wait + 1500); b2 = await measure(base, u, a.wait)  # b2 = control: aceeași pagină, tot fără extensie
-            res.append({'url': u, 'before': b, 'after': x, 'control': b2}); print(u, b, x, flush=True)
+            res.append({'url': u, 'before': b, 'after': x, 'control': b2}); print(('pagina %d' % len(res)) if a.quiet else u, 'ok' if a.quiet else b, '' if a.quiet else x, flush=True)
         await base.close(); await withx.close()
     def stable(r):  # pagina se schimbă singură (banner, încărcare leneșă, anti-bot) între două măsurători FĂRĂ extensie => nu poate fi atribuită extensiei
         c, b = r.get('control', {}), r['before']
@@ -93,5 +93,9 @@ async def main():
             b, x = r['before'], r['after']
             f.write(f"| {r['url']} | {b['pass']}/{b['total']} | {x['pass']}/{x['total']} | {b.get('axe_violations', '-')} | {x.get('axe_violations', '-')} | {b['overflowX']}→{x['overflowX']} |\n")
     json.dump({'summary': summary, 'pages': res}, open(a.out, 'w'), indent=1, ensure_ascii=False)
+    if a.aggregate:
+        import datetime
+        ver = json.load(open(os.path.join(a.ext, 'manifest.json')))['version'] if os.path.exists(os.path.join(a.ext, 'manifest.json')) else ''
+        json.dump({'date': datetime.date.today().isoformat(), 'claritas': ver, 'pages_listed': len(res), 'summary': summary}, open(a.aggregate, 'w'), ensure_ascii=False)
     print('REZUMAT', json.dumps(summary, ensure_ascii=False))
 asyncio.run(main())

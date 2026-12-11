@@ -631,5 +631,6 @@
 "pass_ok": "A kódban lévő beállítások alkalmazva.",
 "guest_on": "Vendégmunkamenet aktív. A korábbi beállítások a böngésző újraindításakor vagy a „Vendégmunkamenet befejezése” gombbal térnek vissza.",
 "guest_off": "A vendégmunkamenet véget ért; a korábbi beállítások visszatértek.",
-"guest_end": "Vendégmunkamenet befejezése"
+"guest_end": "Vendégmunkamenet befejezése",
+"m3_css_export_one": "Csak ennek a webhelynek az exportálása"
 }

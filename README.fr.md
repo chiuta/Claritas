@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version: 1.10.2 · Dernière mise à jour: 2026-11-22**
+**Version: 1.11.0 · Dernière mise à jour: 2026-12-11**
 
 Extension d’accessibilité tout-en-un, gratuite. Sans télémétrie, sans réseau, sans compte : tout reste dans votre navigateur.
 
@@ -21,6 +21,25 @@ Ce n'est pas un outil de conformité : il améliore la lecture pour l'utilisateu
 - **Enregistrement d’écran local** avec anneaux de clic, touches affichées et journal d’actions WebVTT.
 - **Profils**, réglages par site, export/import JSON, politiques d’entreprise (managed storage).
 - **8 langues** : English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
+
+## Nouveautés de la 1.11
+
+Tout est désactivé par défaut (popup → Plus → « Nouveaux outils (v1.11) » ; le passeport est dans l’onglet Profils). Tout s’exécute en local.
+
+- **Continuer sur un autre appareil** : un code QR avec l’adresse de la page et la position de lecture (lien à fragment de texte). Sans serveur.
+- **Corrections en CSS** : exporte les corrections de couleur appliquées par Claritas sous forme de feuille de style pour le développeur du site.
+- **Signalement au propriétaire du site** : un message prêt à modifier, avec les problèmes trouvés, des exemples, la déclaration d’accessibilité du site et l’adresse de contact. L’extension n’envoie rien.
+- **Bandeau de lecture** : le texte sous le pointeur ou au focus, affiché en grand dans une barre fixe.
+- **Feu de la page** : une note d’effort de 0 à 100 sur l’icône ; en option, mode calme automatique sur les pages au rouge.
+- **Aides selon le type de page** : formulaires, articles, tableaux et pages vidéo reçoivent des aides différentes.
+- **Suggestions à partir des gestes** : après des zooms ou des relectures répétés, une seule suggestion chacune ; on peut les désactiver définitivement.
+- **Paysage sonore** : signaux brefs pour les titres, champs et zones au défilement, et résumé parlé de la page.
+- **Contraste d’après les pixels affichés** : pour le texte sur images ou vidéo, mesuré sur une capture locale de la zone visible.
+- **Passeport de réglages** : un code court à saisir, ou un code QR, transporte vos réglages vers un autre ordinateur ; le mode invité rétablit les réglages précédents au redémarrage du navigateur.
+
+Formule de la note : temps de lecture (2,5 points par minute, 25 au plus) + mouvement (5 par animation sans fin, 8 par lecture automatique, 25 au plus) + éléments fixes couvrant au moins 15 % de la fenêtre (10 chacun, 20 au plus) + part des textes au contraste insuffisant × 80 (20 au plus) + cadres intégrés (2 chacun, 10 au plus). Vert sous 35, jaune de 35 à 64, rouge à partir de 65. C’est une estimation, pas une mesure de conformité.
+
+Limites : les liens à fragment de texte dépendent du navigateur ; la vérification par pixels ne couvre que la zone visible et le texte peut clignoter un instant ; le mode invité rétablit les réglages mais n’efface pas les surlignages ou notes faits entre-temps ; aucun des nouveaux outils n’a été testé avec des utilisateurs ni avec des lecteurs d’écran.
 
 ## Installation
 
@@ -53,7 +72,7 @@ Aucune requête réseau, aucune télémétrie, aucun compte. Les captures et enr
 
 - Safari et Samsung Internet n’ont pas de politiques d’entreprise (managed) ; Firefox Android n’a pas d’enregistrement d’écran.
 - Safari iOS peut rogner les captures ; utilisez la capture de région ou d’élément.
-- Vérifié en direct dans Chrome ; Firefox, Safari et les autres navigateurs ont été examinés statiquement.
+- Testé automatiquement en CI sur les navigateurs actuels de la famille Chromium et sur Firefox ; pour Safari et les autres navigateurs, voir dans le flux CI ce qui s’exécute ou non. Non testé avec des lecteurs d’écran.
 
 ## Résultats mesurés
 

@@ -1,6 +1,6 @@
 # Claritas — Privacy policy
 
-**Version 1.10.2 · Last updated: 18 Nov 2026** · English · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
+**Version 1.11.0 · Last updated: 11 Dec 2026** · English · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
 
 > Source text. The translations are machine-assisted and not yet reviewed by native speakers; if wording differs, this English text prevails.
 
@@ -27,6 +27,7 @@ These are never on by default or only on your explicit action:
 3. **Settings sync (off by default)**: uses your browser's own `storage.sync`, which your browser vendor synchronises. Only settings and per-site rules are included, never the dictionary, notes, screenshots or recordings.
 4. **On-device AI (off by default)**: uses the Prompt API of Chrome with the model already on your computer. Claritas does not send page text to any server; Chrome may download its own model, which is Chrome's behaviour.
 5. **Optional packages** (`-ocr`, `-axe`, `-pdf`) are bundled and run locally; they make no requests.
+6. **Tools added in 1.11**: the “Report to the site owner” button opens your own e-mail program with a draft, only when you press it; Claritas itself sends nothing. QR codes are drawn locally and contain only the page address or your settings. The pixel contrast check captures the visible area inside the browser and discards the image after measuring.
 
 ## Permissions
 - `storage`: save your settings.

@@ -1,0 +1,40 @@
+name: observatory
+# Observator public al contrastului: săptămânal, pe lista de pagini publice, cu și fără Claritas.
+# Se publică DOAR cifre agregate (fără adresele paginilor): un rând pe rulare în ramura „observatory” (history.jsonl).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+permissions: { contents: write }
+concurrency: { group: observatory, cancel-in-progress: false }
+jobs:
+  observe:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: latest }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.x' }
+      - name: Chrome for Testing (acceptă --load-extension)
+        run: |
+          npx --yes @puppeteer/browsers install chrome@stable --path /tmp/cft | tee /tmp/cft.txt
+          echo "CHROME_PATH=$(tail -1 /tmp/cft.txt | sed -E 's/^[^ ]+ //')" >> $GITHUB_ENV
+      - run: pip install playwright && sudo apt-get update && sudo apt-get install -y xvfb
+      - run: python3 build.py
+      - run: npm install --no-save axe-core
+      - name: Măsurătoare (fără adrese în jurnal)
+        run: xvfb-run -a python3 tools/contrast_benchmark.py --quiet --axe node_modules/axe-core/axe.min.js --out /tmp/full.json --aggregate /tmp/aggregate.json
+      - name: Rezumat
+        if: always()
+        run: |
+          echo '### Observator de contrast (agregat)' >> $GITHUB_STEP_SUMMARY
+          python3 -c "import json; d=json.load(open('/tmp/aggregate.json')); print('- data:', d['date'], '· Claritas', d['claritas']); [print(f'- {k}: {v}') for k,v in d['summary'].items()]" >> $GITHUB_STEP_SUMMARY
+      - name: Adaugă rândul în ramura observatory
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          if git fetch origin observatory 2>/dev/null; then git checkout -q -B observatory FETCH_HEAD; else git checkout -q --orphan observatory && git rm -rfq . ; fi
+          cat /tmp/aggregate.json >> history.jsonl; echo >> history.jsonl
+          printf '# Claritas — observator de contrast\n\nUn rând JSON pe rulare în `history.jsonl`: cifre agregate pe lista publică de pagini (`tools/benchmark_urls.txt`), fără adrese.\nMetoda și limitele: vezi README, secțiunea „Rezultate măsurate”.\n' > README.md
+          git add history.jsonl README.md && git commit -qm "observator: $(date -u +%F)" && git push -q origin observatory

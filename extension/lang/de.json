@@ -631,5 +631,6 @@
 "pass_ok": "Die Einstellungen aus dem Code wurden angewendet.",
 "guest_on": "Gastsitzung aktiv. Die früheren Einstellungen kehren beim Neustart des Browsers oder mit „Gastsitzung beenden“ zurück.",
 "guest_off": "Die Gastsitzung wurde beendet; die früheren Einstellungen sind wieder da.",
-"guest_end": "Gastsitzung beenden"
+"guest_end": "Gastsitzung beenden",
+"m3_css_export_one": "Nur diese Website exportieren"
 }

@@ -1,6 +1,6 @@
 # Claritas — Datenschutzerklärung
 
-**Version 1.10.2 · Zuletzt aktualisiert: 18. Nov. 2026** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · Deutsch · [Magyar](PRIVACY.hu.md)
+**Version 1.11.0 · Zuletzt aktualisiert: 11. Dez. 2026** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · Deutsch · [Magyar](PRIVACY.hu.md)
 
 > Maschinell unterstützte Übersetzung, noch nicht von Muttersprachlern geprüft. Bei Abweichungen gilt der englische Text (PRIVACY.md).
 
@@ -27,6 +27,7 @@ Nie standardmäßig aktiv oder nur auf Ihre ausdrückliche Aktion:
 3. **Einstellungssynchronisierung (standardmäßig aus)**: nutzt das `storage.sync` Ihres Browsers, das der Browserhersteller synchronisiert. Enthalten sind nur Einstellungen und Regeln pro Website, nie Wörterbuch, Notizen, Screenshots oder Aufnahmen.
 4. **KI auf dem Gerät (standardmäßig aus)**: nutzt die Prompt API von Chrome mit dem bereits auf Ihrem Computer vorhandenen Modell. Claritas sendet keinen Seitentext an einen Server; Chrome kann sein eigenes Modell herunterladen – das ist Verhalten von Chrome.
 5. **Optionale Pakete** (`-ocr`, `-axe`, `-pdf`): mitgeliefert und lokal ausgeführt; sie stellen keine Anfragen.
+6. **In 1.11 hinzugefügte Werkzeuge**: Die Schaltfläche „Meldung an den Betreiber der Website“ öffnet Ihr eigenes E-Mail-Programm mit einem Entwurf, nur wenn Sie sie betätigen; Claritas selbst sendet nichts. QR-Codes werden lokal gezeichnet und enthalten nur die Seitenadresse oder Ihre Einstellungen. Die Pixel-Kontrastprüfung nimmt den sichtbaren Bereich im Browser auf und verwirft das Bild nach der Messung.
 
 ## Berechtigungen
 - `storage`: Ihre Einstellungen speichern.
