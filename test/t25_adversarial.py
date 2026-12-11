@@ -78,5 +78,5 @@ async def main():
         ev = await big.evaluate("new Promise(r=>{const t=performance.now();requestAnimationFrame(()=>r(performance.now()-t))})")
         ok(ev < 1500, 'pagină uriașă: pagina rămâne receptivă după analiză (%.0f ms până la cadru)' % ev)
         await big.close(); await ctx.close()
-    print('FAILS', len(fails)); sys.exit(1 if fails else 0)
+    print('RESULT', fails); sys.exit(1 if fails else 0)
 asyncio.run(main())
