@@ -1,0 +1,51 @@
+exe=/usr/bin/vivaldi-stable
+/usr/bin/vivaldi-stable: symbolic link to /opt/vivaldi/vivaldi
+#!/bin/bash
+# Copyright (c) 2011 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+# Let the wrapped binary know that it has been run through the wrapper.
+{
+   "Browser": "Chrome/156.0.8078.151",
+   "File-Path-Style": "posix",
+   "Protocol-Version": "1.3",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+   "V8-Version": "15.6.75.103",
+   "WebKit-Version": "537.36 (@9f3bdf990179fe1c34dbeb23fef51d8b854c6410)",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:9444/devtools/browser/5c573bd3-56fa-4e2b-8d64-962fb5f650bd"
+}
+
+runner      2903  0.0  0.0  17408  7296 ?        S    16:08   0:00 tee test/results/diag-vivaldi.txt
+runner      2922  0.0  0.0  17540  7684 ?        S    16:08   0:00 timeout 25 /usr/bin/vivaldi-stable --user-data-dir=/tmp/diag-prof --remote-debugging-port=9444 --no-first-run --no-sandbox --disable-
+runner      2924 41.7  1.9 55583016 317504 ?     Sl   16:08   0:05 /usr/bin/vivaldi-stable --user-data-dir=/tmp/diag-prof --remote-debugging-port=9444 --no-first-run --no-sandbox --disable-gpu about:b
+runner      2930  0.0  0.0 54569892 7844 ?       Sl   16:08   0:00 /opt/vivaldi/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=3,65568 --d
+runner      2932  0.0  0.0 54553420 7780 ?       Sl   16:08   0:00 /opt/vivaldi/chrome_crashpad_handler --no-periodic-tasks --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=
+--- log
+[2924:2946:1211/160833.035204:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[2924:2946:1211/160833.035564:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[2924:2946:1211/160833.035570:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[2924:2946:1211/160833.036641:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[2924:2924:1211/160833.039744:ERROR:components/search_engines/search_engines_managers_factory.cc:78] File can't be read: /tmp/diag-prof/search_engines.json
+[2924:2924:1211/160833.040539:ERROR:components/search_engines/search_engines_managers_factory.cc:78] File can't be read: /tmp/diag-prof/search_engines_prompt.json
+[2924:2924:1211/160833.055069:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[2924:2946:1211/160833.055111:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[2924:2924:1211/160833.055137:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[2924:2946:1211/160833.055159:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[2924:2924:1211/160833.055220:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[2924:2924:1211/160833.059945:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[2924:2946:1211/160833.063036:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+
+DevTools listening on ws://127.0.0.1:9444/devtools/browser/5c573bd3-56fa-4e2b-8d64-962fb5f650bd
+[2924:2924:1211/160833.101935:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[2924:2924:1211/160833.102633:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[2924:2924:1211/160833.102667:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[2924:2946:1211/160833.103164:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[2924:2946:1211/160833.103181:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[2924:2924:1211/160833.111534:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[2924:2924:1211/160833.111565:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[2924:2946:1211/160833.111687:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[2924:2924:1211/160833.134843:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[2924:2946:1211/160833.135218:ERROR:chromium/dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[2924:2924:1211/160833.144158:ERROR:chromium/dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[2960:2971:1211/160845.356093:ERROR:chromium/ui/gfx/x/connection.cc:64] X connection error received.
+[2960:2960:1211/160845.355831:ERROR:chromium/ui/gfx/x/connection.cc:64] X connection error received.
