@@ -511,7 +511,7 @@
         const bmp = await bitmapFrom(res.url), sx = bmp.width / win.innerWidth, sy = bmp.height / win.innerHeight;
         const cv = doc.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
         const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
-        pxBlank = frameBlank(g, bmp.width, bmp.height); pxDiag = bmp.width + 'x' + bmp.height + ' win ' + win.innerWidth + 'x' + win.innerHeight + ' c' + cand.length + ' p0 ' + Array.from(g.getImageData(Math.floor(bmp.width / 2), Math.floor(bmp.height / 2), 1, 1).data).join(',');
+        pxBlank = Math.abs(sx / sy - 1) > 0.03 || frameBlank(g, bmp.width, bmp.height); /* captură cu alt raport decât fereastra: coordonatele nu se potrivesc */ pxDiag = bmp.width + 'x' + bmp.height + ' win ' + win.innerWidth + 'x' + win.innerHeight + ' c' + cand.length + ' p0 ' + Array.from(g.getImageData(Math.floor(bmp.width / 2), Math.floor(bmp.height / 2), 1, 1).data).join(',');
         if (!pxBlank) cand.forEach((c) => {
           const x0 = Math.max(0, Math.floor(c.r.left * sx)), y0 = Math.max(0, Math.floor(c.r.top * sy)), x1 = Math.min(bmp.width, Math.ceil(c.r.right * sx)), y1 = Math.min(bmp.height, Math.ceil(c.r.bottom * sy));
           const w = x1 - x0, h = y1 - y0; if (w < 4 || h < 4) return;
