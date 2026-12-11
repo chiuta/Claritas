@@ -131,9 +131,10 @@ async def main():
         await m4(tid, 'pixel'); await pg.wait_for_timeout(2500)
         st = await m4(tid, 'state')
         after = await pg.evaluate("[getComputedStyle(document.getElementById('ondark')).color, getComputedStyle(document.getElementById('oncheck')).backgroundColor, document.getElementById('low').hasAttribute('data-clr-pxf'), document.querySelectorAll('[data-clr-px]').length, getComputedStyle(document.getElementById('oncheck')).color]")
-        if st.get('px', 0) == 0 and after[0] == before[0]:
+        if st.get('pxBlank') or (st.get('px', 0) == 0 and after[0] == before[0]):
             print('SKIP contrast din pixeli: captura zonei vizibile nu este disponibilă în acest browser/mod')
         else:
+            print('DIAG pixeli:', st.get('pxDiag'), 'px', st.get('px'))
             ok(before[0] == 'rgb(34, 34, 34)' and after[0] == 'rgb(255, 255, 255)', 'pixeli: text închis peste imagine închisă (invizibil pentru calculul CSS) → alb: %s → %s' % (before[0], after[0]))
             ok(after[1] in ('rgba(0, 0, 0, 0.8)', 'rgba(255, 255, 255, 0.85)') and after[4] in ('rgb(255, 255, 255)', 'rgb(0, 0, 0)'), 'pixeli: tablă de șah → placă semi-opacă sub text: ' + after[1])
             ok(after[2] is False and after[3] == 0, 'pixeli: textul obișnuit nu este atins; marcajul temporar este scos')

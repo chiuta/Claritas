@@ -476,6 +476,15 @@
     c.e.setAttribute('data-clr-pxf', ch.plate ? 'p' : '1'); pxDone.push({ e: c.e, keep });
   }
   function pxUndo() { pxDone.forEach((d) => { try { Object.keys(d.keep).forEach((p) => { if (d.keep[p][0]) d.e.style.setProperty(p, d.keep[p][0], d.keep[p][1]); else d.e.style.removeProperty(p); }); d.e.removeAttribute('data-clr-pxf'); } catch (e) { } }); pxDone = []; }
+  /* un cadru gol (toate punctele eșantionate identice) nu e o captură utilizabilă: nu decidem pe baza lui */
+  function frameBlank(g, w, h) {
+    let first = null, same = 0, n = 0;
+    for (let y = 0; y < h; y += Math.max(1, Math.floor(h / 24))) for (let x = 0; x < w; x += Math.max(1, Math.floor(w / 24))) {
+      const d = g.getImageData(x, y, 1, 1).data, k = d[0] + ',' + d[1] + ',' + d[2] + ',' + d[3];
+      if (first === null) first = k; if (k === first) same++; n++;
+    }
+    return n > 0 && same === n;
+  }
   async function pixelRun(manual) {
     if (pxBusy || !active || !S || !ctx || !ctx.isTop) return { ok: false, busy: pxBusy };
     if (doc.visibilityState !== 'visible') return { ok: false, hidden: true };
@@ -487,7 +496,7 @@
       cand.forEach((c) => c.e.setAttribute('data-clr-px', '1'));
       syncCss(true);
       if (host) host.style.visibility = 'hidden';
-      await raf2();
+      await raf2(); await new Promise((r) => setTimeout(r, 150));
       try { res = await api.runtime.sendMessage({ type: 'cap-visible' }); } catch (e) { res = { err: String(e) }; }
     } finally {
       cand.forEach((c) => c.e.removeAttribute('data-clr-px'));
@@ -499,7 +508,8 @@
         const bmp = await bitmapFrom(res.url), sx = bmp.width / win.innerWidth, sy = bmp.height / win.innerHeight;
         const cv = doc.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
         const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
-        cand.forEach((c) => {
+        pxBlank = frameBlank(g, bmp.width, bmp.height); pxDiag = bmp.width + 'x' + bmp.height + ' win ' + win.innerWidth + 'x' + win.innerHeight + ' c' + cand.length + ' p0 ' + Array.from(g.getImageData(Math.floor(bmp.width / 2), Math.floor(bmp.height / 2), 1, 1).data).join(',');
+        if (!pxBlank) cand.forEach((c) => {
           const x0 = Math.max(0, Math.floor(c.r.left * sx)), y0 = Math.max(0, Math.floor(c.r.top * sy)), x1 = Math.min(bmp.width, Math.ceil(c.r.right * sx)), y1 = Math.min(bmp.height, Math.ceil(c.r.bottom * sy));
           const w = x1 - x0, h = y1 - y0; if (w < 4 || h < 4) return;
           let d; try { d = g.getImageData(x0, y0, w, h).data; } catch (e) { return; }
@@ -546,7 +556,7 @@
     } else if (!need && (analysed || Object.keys(over).length)) { analysed = false; wasScore = wasType = false; if (scored) badge(null); scored = null; ptype = ''; const had = Object.keys(over).length; over = {}; syncCss(false); if (had) reapply(); }
     if (!ANY(S)) { hideToast(); if (!panel && host) { host.remove(); host = null; root = null; live = null; stripEl = null; } }
   }
-  let manualPx = false;
+  let manualPx = false, pxBlank = false, pxDiag = '';
   function run(msg) {
     if (!active || !S) return { ok: false, inactive: true };
     switch (msg.what) {
@@ -557,7 +567,7 @@
       case 'score': return openScore();
       case 'sound': return soundSummary();
       case 'pixel': manualPx = true; pixelRun(true); return { ok: true };
-      case 'state': return { ok: true, strip: stripOn, stripText: stripEl ? stripEl.textContent : '', score: scored ? scored.score : null, level: scored ? scored.level : '', type: ptype, over: Object.keys(over), learn: learnOn, sound: soundOn, px: pxDone.length, pxBusy, panel: panelKind, toast: !!toastEl };
+      case 'state': return { ok: true, strip: stripOn, stripText: stripEl ? stripEl.textContent : '', score: scored ? scored.score : null, level: scored ? scored.level : '', type: ptype, over: Object.keys(over), learn: learnOn, sound: soundOn, px: pxDone.length, pxBlank, pxDiag, pxBusy, panel: panelKind, toast: !!toastEl };
     }
     return { ok: false };
   }
