@@ -13,8 +13,8 @@ jobs:
   lint:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: latest }
       - run: python3 build.py
       - name: web-ext lint (chromium + firefox)
@@ -22,7 +22,7 @@ jobs:
           mkdir -p test/results
           { npx --yes web-ext lint -s dist/firefox 2>&1 | tail -15; } | tee test/results/lint-firefox.txt
           { npx --yes web-ext lint -s dist/chromium 2>&1 | tail -15; } | tee test/results/lint-chromium.txt || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: { name: r-lint, path: test/results }
 
   chromium-family:
@@ -44,8 +44,8 @@ jobs:
           - { os: macos-latest,   browser: chromium }
           - { os: macos-latest,   browser: msedge }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install playwright pillow imageio-ffmpeg
       - run: python build.py
@@ -117,7 +117,7 @@ jobs:
           HEADED: '1'
           BROWSER_CHANNEL: ${{ matrix.browser }}
         run: python test/run_matrix.py "${{ matrix.os }}-${{ matrix.browser }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: 'r-${{ matrix.os }}-${{ matrix.browser }}', path: test/results }
 
@@ -138,16 +138,16 @@ jobs:
           - { os: windows-latest, channel: latest }
           - { os: macos-latest,   channel: latest }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install selenium pillow
       - run: python build.py
       - id: ff
-        uses: browser-actions/setup-firefox@v1
+        uses: browser-actions/setup-firefox@0bc507ddf224827e3b1af68e014d5e42ab93e795 # v1
         with: { firefox-version: '${{ matrix.channel }}' }
       - id: gd
-        uses: browser-actions/setup-geckodriver@latest
+        uses: browser-actions/setup-geckodriver@78df1e66d20b8af6da82099a570868d171e5ad18 # latest
         with: { token: '${{ github.token }}' }
       - name: Selenium test
         shell: bash
@@ -159,7 +159,7 @@ jobs:
           cd test
           [ "$RUNNER_OS" = Linux ] && PRE="xvfb-run -a" || PRE=""
           $PRE python ff_selenium.py 2>&1 | tee results/${{ matrix.os }}-firefox-${{ matrix.channel }}.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: 'r-${{ matrix.os }}-ff-${{ matrix.channel }}', path: test/results }
 
@@ -177,8 +177,8 @@ jobs:
           - { os: macos-latest,  engine: webkit }
           - { os: windows-latest, engine: webkit }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install playwright
       - run: python -m playwright install ${{ matrix.engine }} 
@@ -188,8 +188,8 @@ jobs:
     runs-on: macos-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: python build.py
       - name: Convert + build (unsigned)
@@ -200,7 +200,7 @@ jobs:
           xcodebuild -scheme Claritas -configuration Debug CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > /tmp/xb.log 2>&1 || true
           echo "--- ERRORS"; grep -E "error:|\*\* BUILD|Signing|requires" /tmp/xb.log | sort -u | head -20 
           echo "--- fail list"; grep -A6 "following build commands failed" /tmp/xb.log | head -12
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: r-safari, path: test/results }
 
@@ -215,10 +215,10 @@ jobs:
         os: [ubuntu-26.04, windows-latest, macos-latest]
         ch: [stable, beta, dev, canary]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: latest }
       - run: pip install playwright pillow imageio-ffmpeg && python build.py
       - name: Install Chrome for Testing (real Chrome builds that accept --load-extension)
@@ -234,7 +234,7 @@ jobs:
           if [ "$RUNNER_OS" = Linux ]; then unset HEADED; fi
           python -c "import os;os.makedirs('/tmp',exist_ok=True)"
           python test/run_matrix.py "cft-${{ matrix.os }}-${{ matrix.ch }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: 'r-cft-${{ matrix.os }}-${{ matrix.ch }}', path: test/results }
 
@@ -248,8 +248,8 @@ jobs:
       matrix:
         profile: [chrome-win, chrome-mac, chrome-linux, chromeos, chrome-android, edge-android, kiwi, opera, opera-gx, opera-android, vivaldi, yandex, brave, arc, whale, dark-scheme, forced-colors, reduced-motion, zoom-200]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install playwright pillow imageio-ffmpeg && python build.py && python -m playwright install chromium ffmpeg
       - name: Chromium cu profilul ${{ matrix.profile }} (UA, viewport, preferințe media)
@@ -259,7 +259,7 @@ jobs:
           # în forced-colors extensia dezactivează intenționat culorile/temele (respectă contrastul impus de OS)
           [ "${{ matrix.profile }}" = forced-colors ] && T="t6_popup_tools.py t11_lang.py t12_audit3.py"
           python test/run_matrix.py "profile-${{ matrix.profile }}" $T
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: 'r-profile-${{ matrix.profile }}', path: test/results }
 
@@ -268,14 +268,14 @@ jobs:
     continue-on-error: true
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install playwright pillow imageio-ffmpeg && python build.py && python -m playwright install chromium ffmpeg
       - name: Chromium cu profil Samsung Internet (UA, 412x915, touch)
         env: { BROWSER_CHANNEL: chromium, EMULATE: samsung }
         run: python test/run_matrix.py samsung-emulation t5_features.py t6_popup_tools.py t7_v14.py t11_lang.py t12_audit3.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: r-samsung-emulation, path: test/results }
 
@@ -284,11 +284,11 @@ jobs:
     continue-on-error: true
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install selenium && python build.py
-      - uses: browser-actions/setup-geckodriver@latest
+      - uses: browser-actions/setup-geckodriver@78df1e66d20b8af6da82099a570868d171e5ad18 # latest
         id: gd
         with: { token: '${{ github.token }}' }
       - name: geckodriver path
@@ -299,7 +299,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Download Firefox Nightly for Android (x86_64)
         run: python test/fetch_fenix.py && ls -l /tmp/fenix.apk
-      - uses: reactivecircus/android-emulator-runner@v2
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
           api-level: 34
           arch: x86_64
@@ -319,8 +319,8 @@ jobs:
     continue-on-error: true
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: python build.py
       - name: Convert for iOS and build for Simulator (unsigned)
@@ -348,7 +348,7 @@ jobs:
             xcrun simctl listapps "$DEV" | grep -iE "claritas" | head -5
           done
           mkdir -p test/results && cp /tmp/iPhone.png /tmp/iPad.png test/results/ 2>/dev/null || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: r-ios, path: test/results }
 
@@ -357,8 +357,8 @@ jobs:
     continue-on-error: true
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install selenium && python build.py
       - name: Build + register the Safari extension (ad-hoc signed)
@@ -473,7 +473,7 @@ jobs:
       - name: Screenshot after test
         if: always()
         run: mkdir -p test/results && screencapture -x test/results/safari-after.png || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: r-safari-real, path: test/results }
 
@@ -485,15 +485,15 @@ jobs:
     env:
       CLARITAS_TEST_SHADOW: ''
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install playwright pillow imageio-ffmpeg && python -m playwright install chromium ffmpeg
       - run: python build.py
       - name: t17 (build implicit, shadow DOM closed)
         env: { BROWSER_CHANNEL: chromium }
         run: python test/run_matrix.py privacy-shadow t17_shadow.py t16_budget.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: r-privacy-shadow, path: test/results }
 
@@ -503,10 +503,10 @@ jobs:
     continue-on-error: true
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: latest }
       - run: pip install playwright pillow imageio-ffmpeg && python -m playwright install chromium ffmpeg
       - run: bash tools/fetch_ocr.sh
@@ -515,7 +515,7 @@ jobs:
       - name: Teste module opționale (inclusiv OCR)
         env: { BROWSER_CHANNEL: chromium }
         run: python test/run_matrix.py ocr-module t13_modules.py t15_v18.py t18_upgrade.py t19_bgimage.py t20_ui.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: r-ocr-module, path: test/results }
 
@@ -525,8 +525,8 @@ jobs:
     continue-on-error: true
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - name: pagină bună → cod 0, pagină proastă → cod 1, rapoarte scrise
@@ -543,7 +543,7 @@ jobs:
           assert b['summary']['errors']>=4 and any(i['wcag']=='1.1.1' for i in b['issues']), b['summary']
           print('OK ci-mode: bun 0 erori, prost', b['summary']['errors'])
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: r-ci-mode, path: test/results }
 
@@ -554,8 +554,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with: { path: collected }
       - name: Push results to ci-results
         run: |

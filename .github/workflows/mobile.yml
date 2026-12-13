@@ -15,11 +15,11 @@ jobs:
     continue-on-error: true
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install selenium && python build.py
-      - uses: browser-actions/setup-geckodriver@latest
+      - uses: browser-actions/setup-geckodriver@78df1e66d20b8af6da82099a570868d171e5ad18 # latest
         id: gd
       - name: geckodriver path
         run: echo "GECKODRIVER=$(which geckodriver)" >> $GITHUB_ENV; geckodriver --version | head -1
@@ -29,7 +29,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Download Firefox Nightly for Android (x86_64)
         run: python test/fetch_fenix.py && ls -l /tmp/fenix.apk
-      - uses: reactivecircus/android-emulator-runner@v2
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
           api-level: 34
           arch: x86_64
@@ -52,8 +52,8 @@ jobs:
     continue-on-error: true
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: python build.py
       - name: Convert for iOS and build for Simulator (unsigned)
@@ -81,7 +81,7 @@ jobs:
             xcrun simctl listapps "$DEV" | grep -iE "claritas" | head -5
           done
           mkdir -p test/results && cp /tmp/iPhone.png /tmp/iPad.png test/results/ 2>/dev/null || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: r-ios, path: test/results }
 
@@ -90,8 +90,8 @@ jobs:
     continue-on-error: true
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: '3.12' }
       - run: pip install selenium && python build.py
       - name: Build + register the Safari extension (ad-hoc signed)
@@ -260,7 +260,7 @@ jobs:
       - name: Screenshot after test
         if: always()
         run: mkdir -p test/results && screencapture -x test/results/safari-after.png || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: r-safari-real, path: test/results }
 
@@ -271,8 +271,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with: { path: collected }
       - name: Push results to ci-results-mobile
         run: |
