@@ -4,7 +4,7 @@
 
 > Source text. The translations are machine-assisted and not yet reviewed by native speakers; if wording differs, this English text prevails.
 
-Claritas is a free, open-source (MIT) accessibility extension. It has **no telemetry, no analytics, no accounts and no servers of its own**. This document says exactly what it stores and the few cases where your browser (not Claritas) talks to a third party.
+Claritas is a free, open-source (Apache-2.0) accessibility extension. It has **no telemetry, no analytics, no accounts and no servers of its own**. This document says exactly what it stores and the few cases where your browser (not Claritas) talks to a third party.
 
 ## What Claritas stores
 Everything is kept in your browser's extension storage (`storage.local`):

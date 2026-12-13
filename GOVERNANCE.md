@@ -16,4 +16,4 @@ Claritas is currently maintained by one person (Alexandru-Ionuț Chiuță, “Al
 The biggest risk to Claritas is the single maintainer. Anyone who contributes regularly for three months and is willing to review pull requests can be added as co-maintainer. Write to alexio@trom.tf.
 
 ## Continuity
-Releases are reproducible from the repository (`python build.py`, then `SHA256SUMS`). If the project is abandoned for 12 months, the MIT licence lets anyone fork it; this file is the permission to call the fork a successor if it keeps the “no network, no telemetry” rules.
+Releases are reproducible from the repository (`python build.py`, then `SHA256SUMS`). If the project is abandoned for 12 months, the Apache-2.0 licence lets anyone fork it; this file is the permission to call the fork a successor if it keeps the “no network, no telemetry” rules.
