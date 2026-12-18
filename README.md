@@ -110,3 +110,7 @@ All are off by default; switch them on in the popup → “Optional modules”. 
 - **Local dictionary**: you import a JSON `{"word":"definition"}` or TSV file (max 4 MB); the 📖 button on the selection bar looks there first, then opens the online dictionary.
 - **Settings sync** through the browser’s `storage.sync` (settings and per-site rules only; not the dictionary, captures or recordings). The most recent change wins.
 - **Local OCR** (separate `claritas-chromium-ocr.zip` / `claritas-firefox-ocr.zip`, ~20 MB): bundled Tesseract.js with language data for all 8 languages; `ocr.html` page (button in the popup). Automatically verified in Chromium only; Firefox and Safari: not verified (Safari does not get the OCR pack).
+
+## Quality and security
+
+Vulnerability reporting: see [SECURITY.md](SECURITY.md). Dependency updates for GitHub Actions: Dependabot. CI workflows in `.github/workflows/` cover accessibility, browsers and devices; they were not run locally in this pass.
