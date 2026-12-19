@@ -61,6 +61,15 @@ Valódi oldalakon mérve (CI, Chrome for Testing, 20 nyilvános oldal, amely a b
 
 [`tools/contrast_benchmark.py`](tools/contrast_benchmark.py) · [workflow](.github/workflows/benchmark.yml)
 
+<!-- fff:quality:start -->
+## Minőség és biztonság
+
+- **Sebezhetőségek jelentése:** lásd a `SECURITY.md` fájlt.
+- **Függőségfrissítések:** a Dependabot be van kapcsolva (`.github/dependabot.yml`).
+
+A legutóbbi ellenőrzések (formázás, linting, tesztek, függőségi audit) részletei a fő README-ben találhatók.
+<!-- fff:quality:end -->
+
 ## Licenc
 
 MIT — szerzői jog: Alexandru-Ionuț Chiuță (Alexio).

@@ -61,6 +61,15 @@ Mesuré sur des pages réelles (CI, Chrome for Testing, 20 pages publiques qui s
 
 [`tools/contrast_benchmark.py`](tools/contrast_benchmark.py) · [workflow](.github/workflows/benchmark.yml)
 
+<!-- fff:quality:start -->
+## Qualité et sécurité
+
+- **Signalement des vulnérabilités :** voir `SECURITY.md`.
+- **Mises à jour des dépendances :** Dependabot est activé (`.github/dependabot.yml`).
+
+Le détail des derniers contrôles (formatage, linting, tests, audit des dépendances) figure dans le README principal.
+<!-- fff:quality:end -->
+
 ## Licence
 
 MIT — copyright Alexandru-Ionuț Chiuță (Alexio).

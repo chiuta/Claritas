@@ -61,6 +61,15 @@ Măsurat pe pagini reale (CI, Chrome for Testing, 20 de pagini publice care se �
 
 [`tools/contrast_benchmark.py`](tools/contrast_benchmark.py) · [workflow](.github/workflows/benchmark.yml)
 
+<!-- fff:quality:start -->
+## Calitate și securitate
+
+- **Raportarea vulnerabilităților:** vezi `SECURITY.md`.
+- **Actualizări ale dependențelor:** Dependabot este activat (`.github/dependabot.yml`).
+
+Detaliile ultimelor verificări (formatare, linting, teste, audit al dependențelor) se găsesc în README-ul principal.
+<!-- fff:quality:end -->
+
 ## Licență
 
 MIT — drepturi de autor Alexandru-Ionuț Chiuță (Alexio).
