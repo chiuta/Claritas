@@ -2,9 +2,9 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versión: 1.11.0 · Última actualización: 2026-12-11**
+**Versión: 1.11.1 · Última actualización: 2026-12-26**
 
-Extensión de accesibilidad todo en uno, gratuita. Sin telemetría, sin red, sin cuentas: todo se queda en tu navegador.
+Extensión de accesibilidad todo en uno, gratuita. Sin telemetría, sin cuentas, sin peticiones de red automáticas: todo se queda en tu navegador. La extensión solo envía una petición propia cuando pulsas «Buscar versión nueva».
 
 No es una herramienta de conformidad: mejora la lectura para el usuario y no hace que un sitio cumpla las WCAG.
 
@@ -20,6 +20,7 @@ No es una herramienta de conformidad: mejora la lectura para el usuario y no hac
 - **Captura de pantalla local** (área visible, región, página completa, elemento) con anotaciones, cobertura automática de datos personales (también en marcos y shadow DOM) y ZIP con PNG + descripción (.md).
 - **Grabación de pantalla local** con anillos al hacer clic, teclas mostradas y registro de acciones WebVTT.
 - **Perfiles**, ajustes por sitio, exportación/importación JSON, políticas empresariales (managed storage).
+- **Buscar versión nueva** (botón al final de la ventana emergente): pide a `api.github.com` la lista de versiones de Claritas e indica si hay una más reciente. No descarga ni instala nada.
 - **8 idiomas**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
 
 ## Novedades de la 1.11
@@ -66,13 +67,14 @@ Las versiones mínimas declaradas (88 / 115 / 120) **no están probadas**; verif
 
 ## Privacidad
 
-Sin peticiones de red, sin telemetría, sin cuentas. Las capturas y grabaciones se crean y guardan localmente en tu navegador.
+Sin peticiones de red automáticas, sin telemetría, sin cuentas. Las capturas y grabaciones se crean y guardan localmente en tu navegador. El botón «Buscar versión nueva», al final de la ventana emergente, contacta con `api.github.com` solo cuando lo pulsas; GitHub ve entonces tu dirección IP.
 
 ## Límites conocidos
 
 - Safari y Samsung Internet no tienen políticas empresariales (managed); Firefox Android no tiene grabación de pantalla.
 - Safari iOS puede recortar las capturas; usa la captura de región o de elemento.
 - Probado automáticamente en CI en los navegadores actuales de la familia Chromium y en Firefox; para Safari y los demás navegadores, consulta en el flujo de CI qué se ejecuta y qué no. No probado con lectores de pantalla.
+- La búsqueda de versiones está probada en Node y en Chromium con respuestas simuladas de GitHub; no probada en Firefox ni en Safari.
 
 ## Resultados medidos
 

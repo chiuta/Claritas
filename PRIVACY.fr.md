@@ -1,10 +1,10 @@
 # Claritas — Politique de confidentialité
 
-**Version 1.11.0 · Dernière mise à jour : 11 déc. 2026** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · Français · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
+**Version 1.11.1 · Dernière mise à jour : 26 déc. 2026** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · Français · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
 
 > Traduction assistée par machine, pas encore relue par un locuteur natif. En cas de différence, le texte anglais (PRIVACY.md) prévaut.
 
-Claritas est une extension d'accessibilité gratuite et open source (Apache-2.0). Elle n'a **ni télémétrie, ni analyse d'audience, ni comptes, ni serveurs propres**. Ce document indique exactement ce qu'elle stocke et les rares cas où votre navigateur (et non Claritas) communique avec un tiers.
+Claritas est une extension d'accessibilité gratuite et open source (Apache-2.0). Elle n'a **ni télémétrie, ni analyse d'audience, ni comptes, ni serveurs propres**. Ce document indique exactement ce qu'elle stocke et les rares cas où un tiers reçoit des données : des fonctions de votre navigateur et la recherche de version que vous lancez vous-même.
 
 ## Ce que Claritas stocke
 Tout est conservé dans le stockage d'extension de votre navigateur (`storage.local`) :
@@ -28,6 +28,7 @@ Jamais activés par défaut, ou seulement sur votre action explicite :
 4. **IA sur l'appareil (désactivée par défaut)** : utilise l'API Prompt de Chrome avec le modèle déjà présent sur votre ordinateur. Claritas n'envoie aucun texte de page à un serveur ; Chrome peut télécharger son propre modèle, ce qui relève de Chrome.
 5. **Paquets facultatifs** (`-ocr`, `-axe`, `-pdf`) : inclus et exécutés localement ; ils ne font aucune requête.
 6. **Outils ajoutés dans la 1.11** : le bouton « Signalement au propriétaire du site » ouvre votre propre logiciel de messagerie avec un brouillon, uniquement lorsque vous l'actionnez ; Claritas n'envoie rien. Les codes QR sont dessinés localement et ne contiennent que l'adresse de la page ou vos réglages. La vérification du contraste par pixels capture la zone visible dans le navigateur et abandonne l'image après la mesure.
+7. **Rechercher une nouvelle version** (bouton en bas de la fenêtre) : uniquement lorsque vous l'actionnez, Claritas demande à `api.github.com` la liste publique de ses versions. GitHub voit votre adresse IP, comme tout site que vous visitez. Aucun cookie, réglage ni contenu de page n'est envoyé, rien n'est téléchargé ni installé, et la réponse n'est pas conservée.
 
 ## Autorisations
 - `storage` : enregistrer vos réglages.

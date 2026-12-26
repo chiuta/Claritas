@@ -75,7 +75,9 @@ async def main():
         ok(len(items) >= 5 and any('Permissions' in x or 'Permisiuni' in x for x in items), f'panou confidențialitate ({len(items)} rânduri)')
         print('   ', *[x[:160] for x in items], sep='\n    ')
         net = [x for x in items if x.startswith('Network calls') or x.startswith('Apeluri de rețea')]
-        ok(net and net[0].rstrip().endswith(': 0'), f'niciun apel de rețea extern în cod: {net}')
+        ext = [x for x in items if x.startswith('  · ')]
+        ok(net and net[0].rstrip().endswith(': 1') and len(ext) == 1 and ext[0].startswith('  · update.js:'),
+           f'singurul apel de rețea extern în cod e verificarea manuală de versiune: {net} {ext}')
         await sw.evaluate("async()=>{await chrome.storage.local.remove('sites')}")
         # --- F. integrare pe pagină ---
         await setset(modKeys=True, modVoice=True, modSimplify=True, modImgAlt=True, modCaps=True)

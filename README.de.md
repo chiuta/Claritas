@@ -2,9 +2,9 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md)
 
-**Version: 1.11.0 · Letzte Aktualisierung: 2026-12-11**
+**Version: 1.11.1 · Letzte Aktualisierung: 2026-12-26**
 
-Kostenlose Barrierefreiheits-Erweiterung „Alles in einem“. Keine Telemetrie, kein Netzwerk, keine Konten: Alles bleibt in Ihrem Browser.
+Kostenlose Barrierefreiheits-Erweiterung „Alles in einem“. Keine Telemetrie, keine Konten, keine automatischen Netzwerkanfragen: Alles bleibt in Ihrem Browser. Die Erweiterung sendet nur dann selbst eine Anfrage, wenn Sie auf „Nach neuer Version suchen“ drücken.
 
 Kein Konformitätswerkzeug: Es verbessert das Lesen für die Nutzer und macht eine Website nicht WCAG-konform.
 
@@ -20,6 +20,7 @@ Kein Konformitätswerkzeug: Es verbessert das Lesen für die Nutzer und macht ei
 - **Lokales Bildschirmfoto** (sichtbarer Bereich, Bereich, ganze Seite, Element) mit Anmerkungen, automatischer Abdeckung persönlicher Daten (auch in Frames und Shadow DOM) und ZIP mit PNG + Beschreibung (.md).
 - **Lokale Bildschirmaufnahme** mit Klickringen, angezeigten Tasten und WebVTT-Aktionsprotokoll.
 - **Profile**, Einstellungen pro Website, JSON-Export/-Import, Unternehmensrichtlinien (managed storage).
+- **Nach neuer Version suchen** (Schaltfläche unten im Popup): fragt bei `api.github.com` die Liste der Claritas-Versionen ab und meldet, ob es eine neuere gibt. Es wird nichts heruntergeladen oder installiert.
 - **8 Sprachen**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
 
 ## Neu in 1.11
@@ -66,13 +67,14 @@ Die angegebenen Mindestversionen (88 / 115 / 120) sind **nicht getestet**; gepr�
 
 ## Datenschutz
 
-Keine Netzwerkanfragen, keine Telemetrie, keine Konten. Bildschirmfotos und Aufnahmen werden lokal in Ihrem Browser erstellt und gespeichert.
+Keine automatischen Netzwerkanfragen, keine Telemetrie, keine Konten. Bildschirmfotos und Aufnahmen werden lokal in Ihrem Browser erstellt und gespeichert. Die Schaltfläche „Nach neuer Version suchen“ unten im Popup kontaktiert `api.github.com` nur, wenn Sie darauf drücken; GitHub sieht dann Ihre IP-Adresse.
 
 ## Bekannte Grenzen
 
 - Safari und Samsung Internet haben keine Unternehmensrichtlinien (managed); Firefox Android hat keine Bildschirmaufnahme.
 - Safari iOS kann Bildschirmfotos beschneiden; nutzen Sie die Bereichs- oder Elementaufnahme.
 - Automatisch in der CI auf aktuellen Browsern der Chromium-Familie und auf Firefox getestet; für Safari und die übrigen Browser siehe im CI-Workflow, was läuft und was nicht. Nicht mit Screenreadern getestet.
+- Die Versionsprüfung ist in Node und in Chromium mit simulierten GitHub-Antworten getestet; nicht getestet in Firefox und Safari.
 
 ## Gemessene Ergebnisse
 

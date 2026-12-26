@@ -2,9 +2,9 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version: 1.11.0 · Last updated: 2026-12-11**
+**Version: 1.11.1 · Last updated: 2026-12-26**
 
-Free all-in-one accessibility extension. No telemetry, no network, no accounts: everything stays in your browser.
+Free all-in-one accessibility extension. No telemetry, no accounts, no automatic network requests: everything stays in your browser. The extension sends a request of its own only when you press “Check for a new version”.
 
 Not a compliance tool: it improves reading for the user and does not make a website WCAG-conformant.
 
@@ -20,6 +20,7 @@ Not a compliance tool: it improves reading for the user and does not make a webs
 - **Local screenshot** (visible area, region, whole page, element) with annotations, automatic covering of personal data (also inside frames and shadow DOM) and a ZIP with PNG + description (.md).
 - **Local screen recording** with click and key overlay and a WebVTT action log.
 - **Profiles**, per-site settings, JSON export/import, enterprise policies (managed storage).
+- **Check for a new version** (button at the bottom of the popup): asks `api.github.com` for the list of Claritas releases and tells you whether a newer one exists. It downloads and installs nothing.
 - **8 languages**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
 
 ## New in 1.11
@@ -66,13 +67,14 @@ Declared minimums (88 / 115 / 120) are **not tested**; verified only on current 
 
 ## Privacy
 
-No network requests, no telemetry, no accounts. Screenshots and recordings are created and saved locally in your browser.
+No automatic network requests, no telemetry, no accounts. Screenshots and recordings are created and saved locally in your browser. The “Check for a new version” button at the bottom of the popup contacts `api.github.com` only when you press it; GitHub then sees your IP address.
 
 ## Known limits
 
 - Safari and Samsung Internet have no enterprise (managed) policies; Firefox Android has no screen recording.
 - Safari iOS may crop screenshots; use region or element capture.
 - Tested automatically in CI on current Chromium-family browsers and Firefox; for Safari and the other browsers, see the CI workflow for what does and does not run. Not tested with screen readers.
+- The version check is tested in Node and in Chromium with simulated GitHub answers; not tested in Firefox or Safari.
 
 ## Measured results
 

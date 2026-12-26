@@ -2,9 +2,9 @@
 
 [English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version: 1.11.0 · Dernière mise à jour: 2026-12-11**
+**Version: 1.11.1 · Dernière mise à jour: 2026-12-26**
 
-Extension d’accessibilité tout-en-un, gratuite. Sans télémétrie, sans réseau, sans compte : tout reste dans votre navigateur.
+Extension d’accessibilité tout-en-un, gratuite. Sans télémétrie, sans compte, sans requête réseau automatique : tout reste dans votre navigateur. L’extension n’envoie une requête elle-même que lorsque vous appuyez sur « Rechercher une nouvelle version ».
 
 Ce n'est pas un outil de conformité : il améliore la lecture pour l'utilisateur et ne rend pas un site conforme aux WCAG.
 
@@ -20,6 +20,7 @@ Ce n'est pas un outil de conformité : il améliore la lecture pour l'utilisateu
 - **Capture d’écran locale** (zone visible, région, page entière, élément) avec annotations, masquage automatique des données personnelles (y compris dans les cadres et le shadow DOM) et ZIP PNG + description (.md).
 - **Enregistrement d’écran local** avec anneaux de clic, touches affichées et journal d’actions WebVTT.
 - **Profils**, réglages par site, export/import JSON, politiques d’entreprise (managed storage).
+- **Rechercher une nouvelle version** (bouton en bas de la fenêtre) : demande à `api.github.com` la liste des versions de Claritas et indique s’il en existe une plus récente. Rien n’est téléchargé ni installé.
 - **8 langues** : English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
 
 ## Nouveautés de la 1.11
@@ -66,13 +67,14 @@ Les versions minimales déclarées (88 / 115 / 120) **ne sont pas testées** ; v
 
 ## Confidentialité
 
-Aucune requête réseau, aucune télémétrie, aucun compte. Les captures et enregistrements sont créés et enregistrés localement dans votre navigateur.
+Aucune requête réseau automatique, aucune télémétrie, aucun compte. Les captures et enregistrements sont créés et enregistrés localement dans votre navigateur. Le bouton « Rechercher une nouvelle version », en bas de la fenêtre, contacte `api.github.com` uniquement quand vous appuyez ; GitHub voit alors votre adresse IP.
 
 ## Limites connues
 
 - Safari et Samsung Internet n’ont pas de politiques d’entreprise (managed) ; Firefox Android n’a pas d’enregistrement d’écran.
 - Safari iOS peut rogner les captures ; utilisez la capture de région ou d’élément.
 - Testé automatiquement en CI sur les navigateurs actuels de la famille Chromium et sur Firefox ; pour Safari et les autres navigateurs, voir dans le flux CI ce qui s’exécute ou non. Non testé avec des lecteurs d’écran.
+- La recherche de version est testée avec Node et dans Chromium avec des réponses GitHub simulées ; non testée dans Firefox ni Safari.
 
 ## Résultats mesurés
 

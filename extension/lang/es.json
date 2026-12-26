@@ -452,7 +452,7 @@
 "priv_urls": "Direcciones externas escritas en el código: {u}",
 "priv_net": "Llamadas de red hacia el exterior halladas en el código: {n}",
 "priv_local": "Lecturas de archivos dentro de la extensión: {n}",
-"priv_note": "Las direcciones externas solo se usan al pulsar 📖 (dexonline/Wiktionary) o activar la sincronización con la cuenta del navegador. Sin telemetría.",
+"priv_note": "Las direcciones externas solo se usan al pulsar 📖 (dexonline/Wiktionary) o «Buscar versión nueva» (api.github.com), o si activas la sincronización de la cuenta del navegador. No hay telemetría.",
 "kn_none": "No se encontró nada",
 "kn_title": "Regiones, títulos y enlaces",
 "kn_filter": "Filtrar…",
@@ -632,5 +632,12 @@
 "guest_on": "Sesión de invitado activa. Los ajustes anteriores vuelven al reiniciar el navegador o con «Terminar la sesión de invitado».",
 "guest_off": "La sesión de invitado ha terminado; han vuelto los ajustes anteriores.",
 "guest_end": "Terminar la sesión de invitado",
-"m3_css_export_one": "Exportar solo este sitio"
+"m3_css_export_one": "Exportar solo este sitio",
+"upd_btn": "Buscar versión nueva",
+"upd_hint": "Solo al pulsar se contacta con api.github.com, que ve tu dirección IP. No se descarga ni se instala nada.",
+"upd_busy": "Comprobando…",
+"upd_latest": "Tienes la versión más reciente ({v}).",
+"upd_new": "Está disponible la versión {v}:",
+"upd_offline": "No se pudo conectar con api.github.com. Comprueba tu conexión a internet.",
+"upd_err": "La comprobación ha fallado ({e}). Inténtalo más tarde."
 }

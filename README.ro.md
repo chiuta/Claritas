@@ -2,9 +2,9 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune: 1.11.0 · Ultima actualizare: 2026-12-11**
+**Versiune: 1.11.1 · Ultima actualizare: 2026-12-26**
 
-Extensie gratuită de accesibilitate all-in-one. Fără telemetrie, fără rețea, fără conturi: totul rămâne în browserul tău.
+Extensie gratuită de accesibilitate all-in-one. Fără telemetrie, fără conturi, fără cereri de rețea automate: totul rămâne în browserul tău. Extensia trimite o cerere proprie doar când apeși „Caută versiune nouă”.
 
 Nu este un instrument de conformitate: îmbunătățește citirea pentru utilizator și nu face un site conform WCAG.
 
@@ -20,6 +20,7 @@ Nu este un instrument de conformitate: îmbunătățește citirea pentru utiliza
 - **Captură de ecran locală** (zonă vizibilă, regiune, toată pagina, element) cu adnotări, acoperire automată a datelor personale (inclusiv în cadre și shadow DOM) și un ZIP cu PNG + descriere (.md).
 - **Înregistrare locală a ecranului** cu inele la clic, taste afișate și jurnal de acțiuni WebVTT.
 - **Profile**, setări per site, export/import JSON, politici de întreprindere (managed storage).
+- **Caută versiune nouă** (buton în partea de jos a ferestrei popup): cere de la `api.github.com` lista de versiuni Claritas și spune dacă există una mai nouă. Nu descarcă și nu instalează nimic.
 - **8 limbi**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
 
 ## Noutăți în 1.11
@@ -66,13 +67,14 @@ Versiunile minime declarate (88 / 115 / 120) **nu sunt testate**; verificat doar
 
 ## Confidențialitate
 
-Fără telemetrie, fără conturi, fără servere proprii. Capturile și înregistrările se creează și se salvează local, în browser. Singura cerere de rețea apare la acțiunea ta explicită: butonul de definiție deschide dexonline.ro sau Wiktionary într-o filă nouă, cu cuvântul selectat.
+Fără telemetrie, fără conturi, fără servere proprii. Capturile și înregistrările se creează și se salvează local, în browser. Cererile de rețea apar doar la acțiunea ta explicită: butonul de definiție deschide dexonline.ro sau Wiktionary într-o filă nouă, cu cuvântul selectat, iar butonul „Caută versiune nouă” contactează `api.github.com`, care îți vede adresa IP.
 
 ## Limite cunoscute
 
 - Safari și Samsung Internet nu au politici de întreprindere (managed); Firefox Android nu are înregistrare de ecran.
 - Safari iOS poate decupa capturile; folosește captura de regiune sau de element.
 - Testat automat în CI pe browserele actuale din familia Chromium și pe Firefox; pentru Safari și celelalte browsere, vezi în fluxul CI ce rulează și ce nu. Netestat cu cititoare de ecran.
+- Verificarea de versiune e testată în Node și în Chromium cu răspunsuri GitHub simulate; netestată în Firefox și Safari.
 
 ## Rezultate măsurate
 

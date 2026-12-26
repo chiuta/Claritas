@@ -452,7 +452,7 @@
 "priv_urls": "Im Code genannte externe Adressen: {u}",
 "priv_net": "Im Code gefundene Netzwerkaufrufe nach außen: {n}",
 "priv_local": "Lesezugriffe auf Dateien in der Erweiterung: {n}",
-"priv_note": "Externe Adressen werden nur genutzt, wenn du 📖 (dexonline/Wiktionary) drückst oder die Browserkonto-Synchronisierung einschaltest. Keine Telemetrie.",
+"priv_note": "Externe Adressen werden nur genutzt, wenn du 📖 (dexonline/Wiktionary) oder „Nach neuer Version suchen“ (api.github.com) drückst oder die Browserkonto-Synchronisierung einschaltest. Keine Telemetrie.",
 "kn_none": "Nichts gefunden",
 "kn_title": "Bereiche, Überschriften und Links",
 "kn_filter": "Filtern…",
@@ -632,5 +632,12 @@
 "guest_on": "Gastsitzung aktiv. Die früheren Einstellungen kehren beim Neustart des Browsers oder mit „Gastsitzung beenden“ zurück.",
 "guest_off": "Die Gastsitzung wurde beendet; die früheren Einstellungen sind wieder da.",
 "guest_end": "Gastsitzung beenden",
-"m3_css_export_one": "Nur diese Website exportieren"
+"m3_css_export_one": "Nur diese Website exportieren",
+"upd_btn": "Nach neuer Version suchen",
+"upd_hint": "Nur beim Drücken wird api.github.com kontaktiert und sieht deine IP-Adresse. Es wird nichts heruntergeladen oder installiert.",
+"upd_busy": "Wird geprüft…",
+"upd_latest": "Du hast die neueste Version ({v}).",
+"upd_new": "Version {v} ist verfügbar:",
+"upd_offline": "api.github.com ist nicht erreichbar. Prüfe deine Internetverbindung.",
+"upd_err": "Die Prüfung ist fehlgeschlagen ({e}). Versuche es später noch einmal."
 }

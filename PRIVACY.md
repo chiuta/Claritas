@@ -1,10 +1,10 @@
 # Claritas — Privacy policy
 
-**Version 1.11.0 · Last updated: 11 Dec 2026** · English · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
+**Version 1.11.1 · Last updated: 26 Dec 2026** · English · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · [Magyar](PRIVACY.hu.md)
 
 > Source text. The translations are machine-assisted and not yet reviewed by native speakers; if wording differs, this English text prevails.
 
-Claritas is a free, open-source (Apache-2.0) accessibility extension. It has **no telemetry, no analytics, no accounts and no servers of its own**. This document says exactly what it stores and the few cases where your browser (not Claritas) talks to a third party.
+Claritas is a free, open-source (Apache-2.0) accessibility extension. It has **no telemetry, no analytics, no accounts and no servers of its own**. This document says exactly what it stores and the few cases where a third party receives data: features of your browser, and the version check that you start yourself.
 
 ## What Claritas stores
 Everything is kept in your browser's extension storage (`storage.local`):
@@ -28,6 +28,7 @@ These are never on by default or only on your explicit action:
 4. **On-device AI (off by default)**: uses the Prompt API of Chrome with the model already on your computer. Claritas does not send page text to any server; Chrome may download its own model, which is Chrome's behaviour.
 5. **Optional packages** (`-ocr`, `-axe`, `-pdf`) are bundled and run locally; they make no requests.
 6. **Tools added in 1.11**: the “Report to the site owner” button opens your own e-mail program with a draft, only when you press it; Claritas itself sends nothing. QR codes are drawn locally and contain only the page address or your settings. The pixel contrast check captures the visible area inside the browser and discards the image after measuring.
+7. **Check for a new version** (button at the bottom of the popup): only when you press it, Claritas asks `api.github.com` for the public list of its releases. GitHub sees your IP address, as with any website you visit. No cookies, settings or page content are sent, nothing is downloaded or installed, and the answer is not stored.
 
 ## Permissions
 - `storage`: save your settings.

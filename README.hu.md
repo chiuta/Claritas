@@ -2,9 +2,9 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
-**Verzió: 1.11.0 · Utolsó frissítés: 2026-12-11**
+**Verzió: 1.11.1 · Utolsó frissítés: 2026-12-26**
 
-Ingyenes, mindent egyben tartalmazó akadálymentesítő bővítmény. Nincs telemetria, nincs hálózat, nincs fiók: minden a böngészőjében marad.
+Ingyenes, mindent egyben tartalmazó akadálymentesítő bővítmény. Nincs telemetria, nincs fiók, nincs automatikus hálózati kérés: minden a böngészőjében marad. A bővítmény csak akkor küld saját kérést, ha megnyomja az „Új verzió keresése” gombot.
 
 Nem megfelelőségi eszköz: javítja az olvasást a felhasználónak, de nem teszi WCAG-megfelelővé a webhelyet.
 
@@ -20,6 +20,7 @@ Nem megfelelőségi eszköz: javítja az olvasást a felhasználónak, de nem te
 - **Helyi képernyőkép** (látható terület, terület, teljes oldal, elem) jegyzetekkel, a személyes adatok automatikus eltakarásával (keretekben és shadow DOM-ban is), valamint PNG + leírás (.md) ZIP-ben.
 - **Helyi képernyőfelvétel** kattintásgyűrűkkel, megjelenített billentyűkkel és WebVTT műveletnaplóval.
 - **Profilok**, oldalankénti beállítások, JSON exportálás/importálás, vállalati szabályzatok (managed storage).
+- **Új verzió keresése** (gomb a felugró ablak alján): lekéri az `api.github.com` címről a Claritas verzióinak listáját, és jelzi, ha van újabb. Semmit sem tölt le és nem telepít.
 - **8 nyelv**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
 
 ## Újdonságok az 1.11-ben
@@ -66,13 +67,14 @@ A megadott minimális verziók (88 / 115 / 120) **nincsenek tesztelve**; csak a 
 
 ## Adatvédelem
 
-Nincsenek hálózati kérések, nincs telemetria, nincs fiók. A képernyőképek és felvételek helyben, a böngészőben készülnek és mentődnek.
+Nincsenek automatikus hálózati kérések, nincs telemetria, nincs fiók. A képernyőképek és felvételek helyben, a böngészőben készülnek és mentődnek. A felugró ablak alján lévő „Új verzió keresése” gomb csak megnyomásakor keresi fel az `api.github.com` címet; a GitHub ekkor látja az Ön IP-címét.
 
 ## Ismert korlátok
 
 - A Safari és a Samsung Internet nem támogat vállalati (managed) szabályzatokat; a Firefox Androidon nincs képernyőfelvétel.
 - A Safari iOS levághatja a képernyőképeket; használja a terület- vagy elemrögzítést.
 - Automatikusan tesztelve a CI-ben a Chromium-család jelenlegi böngészőin és Firefoxon; a Safari és a többi böngésző esetében lásd a CI-munkafolyamatban, mi fut és mi nem. Képernyőolvasókkal nem tesztelve.
+- A verzióellenőrzés Node-ban és Chromiumban, szimulált GitHub-válaszokkal tesztelt; Firefoxban és Safariban nem tesztelt.
 
 ## Mért eredmények
 
