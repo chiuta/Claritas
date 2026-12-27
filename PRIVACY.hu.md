@@ -1,10 +1,10 @@
 # Claritas — Adatvédelmi irányelvek
 
-**1.11.1 verzió · Utolsó frissítés: 2026. dec. 26.** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · Magyar
+**1.11.0 verzió · Utolsó frissítés: 2026. dec. 11.** · [English](PRIVACY.md) · [Română](PRIVACY.ro.md) · [Français](PRIVACY.fr.md) · [Italiano](PRIVACY.it.md) · [Español](PRIVACY.es.md) · [Português](PRIVACY.pt.md) · [Deutsch](PRIVACY.de.md) · Magyar
 
 > Gépi segítséggel készült fordítás, anyanyelvi lektorálás még nem történt. Eltérés esetén az angol szöveg (PRIVACY.md) az irányadó.
 
-A Claritas ingyenes, nyílt forráskódú (Apache-2.0) akadálymentesítési bővítmény. **Nincs benne telemetria, elemzés, fiók, és saját szervere sincs.** Ez a dokumentum pontosan leírja, mit tárol, és azt a néhány esetet, amikor harmadik fél adatot kap: a böngésző saját funkcióin keresztül, illetve a magad indította verzióellenőrzésnél.
+A Claritas ingyenes, nyílt forráskódú (Apache-2.0) akadálymentesítési bővítmény. **Nincs benne telemetria, elemzés, fiók, és saját szervere sincs.** Ez a dokumentum pontosan leírja, mit tárol, és a ritka eseteket, amikor a böngésző (nem a Claritas) harmadik féllel kommunikál.
 
 ## Mit tárol a Claritas
 Minden a böngésző bővítménytárolójában (`storage.local`) van:
@@ -28,7 +28,6 @@ Alapértelmezés szerint soha nem aktívak, vagy csak az Ön kifejezett művelet
 4. **Eszközön futó MI (alapból kikapcsolva)**: a Chrome Prompt API-ját használja a számítógépen már meglévő modellel. A Claritas nem küld oldalszöveget semmilyen szervernek; a Chrome letöltheti a saját modelljét, ez a Chrome működése.
 5. **Opcionális csomagok** (`-ocr`, `-axe`, `-pdf`): a csomag részei, helyben futnak, nem kezdeményeznek kéréseket.
 6. **Az 1.11-ben hozzáadott eszközök**: a „Jelzés a webhely tulajdonosának” gomb a saját levelezőprogramodat nyitja meg egy piszkozattal, csak akkor, ha megnyomod; a Claritas semmit sem küld el. A QR-kódok helyben készülnek, és csak az oldal címét vagy a beállításaidat tartalmazzák. A képpontos kontrasztellenőrzés a böngészőben rögzíti a látható területet, és a mérés után eldobja a képet.
-7. **Új verzió keresése** (gomb a felugró ablak alján): csak akkor, ha megnyomod, a Claritas lekéri az `api.github.com` címről a verzióinak nyilvános listáját. A GitHub látja az IP-címedet, mint bármelyik felkeresett webhely. Sütik, beállítások és oldaltartalom nem kerülnek elküldésre, semmit sem tölt le és nem telepít, a választ pedig nem tárolja.
 
 ## Engedélyek
 - `storage`: a beállítások mentése.

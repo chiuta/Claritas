@@ -1,10 +1,7 @@
 # Changelog
 
-## 1.11.1 — 26 Dec 2026
-- **„Caută versiune nouă”:** buton în subsolul ferestrei popup, în cele 8 limbi ale extensiei. Numai la apăsare cere de la `api.github.com` lista de release-uri a proiectului (sau etichetele, dacă nu există release-uri) și arată că ai cea mai nouă versiune, versiunea nouă cu link către pagina de release-uri sau un mesaj de eroare/offline. Nu descarcă și nu instalează nimic. Nicio permisiune nouă; codul e în `extension/update.js`.
-- **Comportament de rețea:** este singura cerere de rețea pe care o face Claritas singură, și numai după apăsare; GitHub vede atunci adresa ta IP (scris lângă buton). README-urile, politica de confidențialitate, SECURITY, STORE_LISTING și pagina web au fost actualizate; panoul de confidențialitate din popup arată acest unic apel.
-- **Teste:** `test/update.test.js` (`node --test`, răspunsuri simulate) și `test/t26_update.py` (Playwright, GitHub simulat); `t14_v17.py` așteaptă acum exact un apel, în `update.js`.
-- **Neverificat:** Firefox și Safari, utilizatori reali, cititoare de ecran; testele nu fac cereri reale către GitHub.
+## Notă — 27 dec. 2026
+- Butonul „Caută versiune nouă” (1.11.1, nepublicată ca release) a fost retras; versiunea revine la 1.11.0. Schimbările de comportament de rețea cer întâi cel puțin 14 zile de discuție publică (GOVERNANCE.md). Codul e păstrat pe ramura `feature/update-check`.
 
 ## 1.11.0 — 11 Dec 2026
 New tools, all off by default (popup → More → “New tools (v1.11)”; the passport is in Profiles). Everything runs locally; one new file `modules4.js`, test `t24_v111.py` (53 checks).

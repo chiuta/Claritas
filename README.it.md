@@ -2,9 +2,9 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versione: 1.11.1 · Ultimo aggiornamento: 2026-12-26**
+**Versione: 1.11.0 · Ultimo aggiornamento: 2026-12-11**
 
-Estensione di accessibilità tutto-in-uno, gratuita. Nessuna telemetria, nessun account, nessuna richiesta di rete automatica: tutto resta nel tuo browser. L’estensione invia una richiesta propria solo quando premi «Cerca una nuova versione».
+Estensione di accessibilità tutto-in-uno, gratuita. Nessuna telemetria, nessuna rete, nessun account: tutto resta nel tuo browser.
 
 Non è uno strumento di conformità: migliora la lettura per l'utente e non rende un sito conforme alle WCAG.
 
@@ -20,7 +20,6 @@ Non è uno strumento di conformità: migliora la lettura per l'utente e non rend
 - **Schermata locale** (area visibile, regione, pagina intera, elemento) con annotazioni, copertura automatica dei dati personali (anche nei frame e nello shadow DOM) e ZIP con PNG + descrizione (.md).
 - **Registrazione locale dello schermo** con anelli al clic, tasti mostrati e registro delle azioni WebVTT.
 - **Profili**, impostazioni per sito, esportazione/importazione JSON, criteri aziendali (managed storage).
-- **Cerca una nuova versione** (pulsante in fondo al popup): chiede a `api.github.com` l’elenco delle versioni di Claritas e dice se ne esiste una più recente. Non scarica e non installa nulla.
 - **8 lingue**: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar.
 
 ## Novità della 1.11
@@ -67,14 +66,13 @@ Le versioni minime dichiarate (88 / 115 / 120) **non sono testate**; verificato 
 
 ## Privacy
 
-Nessuna richiesta di rete automatica, nessuna telemetria, nessun account. Schermate e registrazioni vengono create e salvate localmente nel browser. Il pulsante «Cerca una nuova versione», in fondo al popup, contatta `api.github.com` solo quando lo premi; GitHub vede allora il tuo indirizzo IP.
+Nessuna richiesta di rete, nessuna telemetria, nessun account. Schermate e registrazioni vengono create e salvate localmente nel browser.
 
 ## Limiti noti
 
 - Safari e Samsung Internet non hanno criteri aziendali (managed); Firefox Android non ha la registrazione dello schermo.
 - Safari iOS può ritagliare le schermate; usa l’acquisizione di regione o di elemento.
 - Testato automaticamente in CI sui browser attuali della famiglia Chromium e su Firefox; per Safari e gli altri browser, vedi nel flusso CI che cosa viene eseguito e che cosa no. Non testato con lettori di schermo.
-- La ricerca di versioni è testata in Node e in Chromium con risposte GitHub simulate; non testata in Firefox né in Safari.
 
 ## Risultati misurati
 

@@ -330,7 +330,6 @@
     bindMode();
     bindTools();
     bindModules(); bindModules2(); bindModules3(); bindModules4();
-    bindUpdate();
     render();
     refreshStats(); refreshZoom();
     setTimeout(refreshStats, 900);
@@ -361,21 +360,6 @@
     try { const mf = api.runtime.getManifest(), csp = mf.content_security_policy; if (csp && (() => { const c = typeof csp === 'string' ? csp : (csp.extension_pages || ''); return /wasm-unsafe-eval/.test(c) && !/worker-src/.test(c); })()) { const b = $('#ocrOpen'); b.hidden = false; b.addEventListener('click', () => api.tabs.create({ url: api.runtime.getURL('ocr.html') })); } } catch (e) { }
     try { api.storage.onChanged.addListener((ch, a) => { if (a === 'local' && (ch.syncStatus || ch.dictLocal)) refresh(); }); } catch (e) { }
     refresh();
-  }
-
-  /* ---------- verificare manuală a versiunii (update.js): doar la apăsare, niciodată automat ---------- */
-  function bindUpdate() {
-    const btn = $('#updBtn'), out = $('#updStatus'); let busy = false;
-    btn.addEventListener('click', async () => {
-      if (busy) return; /* fără disabled: butonul își păstrează focusul la tastatură */
-      busy = true; out.textContent = tl('upd_busy');
-      const r = await CLR.update.check(api.runtime.getManifest().version);
-      busy = false;
-      if (r.state === 'newer') {
-        const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = r.url;
-        out.textContent = tl('upd_new', { v: r.version }) + ' '; out.appendChild(a);
-      } else out.textContent = r.state === 'latest' ? tl('upd_latest', { v: r.version }) : r.state === 'offline' ? tl('upd_offline') : tl('upd_err', { e: r.detail });
-    });
   }
 
   /* ---------- v1.7: raport de audit, module noi, reguli pe site, panou confidențialitate ---------- */
@@ -438,7 +422,7 @@
   async function privacyReport() {
     const ul = $('#privList'); ul.textContent = ''; const mf = api.runtime.getManifest();
     const add = (s) => { const l = document.createElement('li'); l.textContent = s; ul.appendChild(l); };
-    const files = new Set(['popup.js', 'report.js', 'update.js']);
+    const files = new Set(['popup.js', 'report.js']);
     (mf.content_scripts || []).forEach((c) => (c.js || []).forEach((f) => files.add(f)));
     if (mf.background) { if (mf.background.service_worker) files.add(mf.background.service_worker); (mf.background.scripts || []).forEach((f) => files.add(f)); }
     const F = 'fet' + 'ch', hosts = {}, ext = [], loc = [];

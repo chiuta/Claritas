@@ -452,7 +452,7 @@
 "priv_urls": "Adresses externes écrites dans le code : {u}",
 "priv_net": "Appels réseau vers l’extérieur trouvés dans le code : {n}",
 "priv_local": "Lectures de fichiers internes à l’extension : {n}",
-"priv_note": "Les adresses externes ne servent que lorsque vous appuyez sur 📖 (dexonline/Wiktionary) ou sur « Rechercher une nouvelle version » (api.github.com), ou si vous activez la synchronisation du compte du navigateur. Aucune télémétrie.",
+"priv_note": "Les adresses externes ne servent que si vous appuyez sur 📖 (dexonline/Wiktionary) ou activez la synchronisation du compte du navigateur. Aucune télémétrie.",
 "kn_none": "Rien trouvé",
 "kn_title": "Repères, titres et liens",
 "kn_filter": "Filtrer…",
@@ -632,12 +632,5 @@
 "guest_on": "Session invité active. Les réglages précédents reviennent au redémarrage du navigateur ou avec « Terminer la session invité ».",
 "guest_off": "La session invité est terminée ; les réglages précédents sont revenus.",
 "guest_end": "Terminer la session invité",
-"m3_css_export_one": "Exporter ce site seulement",
-"upd_btn": "Rechercher une nouvelle version",
-"upd_hint": "Uniquement quand vous appuyez, api.github.com est contacté et voit votre adresse IP. Rien n’est téléchargé ni installé.",
-"upd_busy": "Vérification…",
-"upd_latest": "Vous avez la dernière version ({v}).",
-"upd_new": "La version {v} est disponible :",
-"upd_offline": "Impossible de joindre api.github.com. Vérifiez votre connexion à Internet.",
-"upd_err": "La vérification a échoué ({e}). Réessayez plus tard."
+"m3_css_export_one": "Exporter ce site seulement"
 }

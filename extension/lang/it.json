@@ -452,7 +452,7 @@
 "priv_urls": "Indirizzi esterni scritti nel codice: {u}",
 "priv_net": "Chiamate di rete verso l’esterno trovate nel codice: {n}",
 "priv_local": "Letture di file interni all’estensione: {n}",
-"priv_note": "Gli indirizzi esterni si usano solo quando premi 📖 (dexonline/Wiktionary) o «Cerca una nuova versione» (api.github.com), oppure se attivi la sincronizzazione dell’account del browser. Nessuna telemetria.",
+"priv_note": "Gli indirizzi esterni si usano solo quando premi 📖 (dexonline/Wiktionary) o attivi la sincronizzazione con l’account del browser. Nessuna telemetria.",
 "kn_none": "Nulla trovato",
 "kn_title": "Regioni, titoli e link",
 "kn_filter": "Filtra…",
@@ -632,12 +632,5 @@
 "guest_on": "Sessione ospite attiva. Le impostazioni precedenti tornano al riavvio del browser o con «Termina la sessione ospite».",
 "guest_off": "La sessione ospite è terminata; le impostazioni precedenti sono tornate.",
 "guest_end": "Termina la sessione ospite",
-"m3_css_export_one": "Esporta solo questo sito",
-"upd_btn": "Cerca una nuova versione",
-"upd_hint": "Solo quando premi viene contattato api.github.com, che vede il tuo indirizzo IP. Non viene scaricato né installato nulla.",
-"upd_busy": "Verifica in corso…",
-"upd_latest": "Hai la versione più recente ({v}).",
-"upd_new": "È disponibile la versione {v}:",
-"upd_offline": "Impossibile raggiungere api.github.com. Controlla la connessione a Internet.",
-"upd_err": "Verifica non riuscita ({e}). Riprova più tardi."
+"m3_css_export_one": "Esporta solo questo sito"
 }

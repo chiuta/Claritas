@@ -50,7 +50,6 @@ legend{padding:0 6px;font-weight:700}
 footer{margin-top:12px;border-top:2px solid var(--line);padding-top:8px}
 .inline{display:flex;gap:6px;align-items:center;margin-left:auto;font-size:14px}
 .inline select{width:auto}
-.upd{margin-top:8px}.upd a{color:var(--acc);overflow-wrap:anywhere}#updStatus{color:var(--fg)}#updStatus:empty{display:none}
 [hidden]{display:none!important}
 
 .timeRow{display:flex;gap:10px;margin:6px 0}.timeRow label{display:flex;flex-direction:column;gap:2px;font-size:12px}
